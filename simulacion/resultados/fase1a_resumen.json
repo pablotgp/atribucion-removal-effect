@@ -1,0 +1,285 @@
+{
+ "semilla": 20261204,
+ "fecha": "2026-12-04",
+ "tolerancia": 1e-10,
+ "P01": {
+  "partes": {
+   "a_lema2": true,
+   "b_teorema1": true,
+   "c_teorema2_valida_y_exacta": true,
+   "c_canal_terminal_sesgo_0": true,
+   "d_corolario1": true,
+   "e_lema3": true,
+   "f_HB_cero_sin_retorno": true,
+   "g_signo_HB_con_retorno": true,
+   "h_HA_positivo_sin_retorno": true
+  },
+  "acierto": true
+ },
+ "P02": {
+  "parte_i": "135/135",
+  "parte_ii": "234/270",
+  "acierto": false,
+  "fallos_i": [],
+  "fallos_ii": [
+   {
+    "w_alta": 0.1,
+    "peaje": 0.2,
+    "retorno": 0,
+    "efecto_prospeccion": 0.05,
+    "rho": 0.5
+   },
+   {
+    "w_alta": 0.1,
+    "peaje": 0.2,
+    "retorno": 0,
+    "efecto_prospeccion": 0.05,
+    "rho": 1.0
+   },
+   {
+    "w_alta": 0.1,
+    "peaje": 0.2,
+    "retorno": 0,
+    "efecto_prospeccion": 0.15,
+    "rho": 0.5
+   },
+   {
+    "w_alta": 0.1,
+    "peaje": 0.2,
+    "retorno": 0,
+    "efecto_prospeccion": 0.15,
+    "rho": 1.0
+   },
+   {
+    "w_alta": 0.1,
+    "peaje": 0.2,
+    "retorno": 0,
+    "efecto_prospeccion": 0.3,
+    "rho": 0.5
+   },
+   {
+    "w_alta": 0.1,
+    "peaje": 0.2,
+    "retorno": 0,
+    "efecto_prospeccion": 0.3,
+    "rho": 1.0
+   },
+   {
+    "w_alta": 0.1,
+    "peaje": 0.2,
+    "retorno": 0.2,
+    "efecto_prospeccion": 0.05,
+    "rho": 0.5
+   },
+   {
+    "w_alta": 0.1,
+    "peaje": 0.2,
+    "retorno": 0.2,
+    "efecto_prospeccion": 0.05,
+    "rho": 1.0
+   },
+   {
+    "w_alta": 0.1,
+    "peaje": 0.2,
+    "retorno": 0.2,
+    "efecto_prospeccion": 0.15,
+    "rho": 0.5
+   },
+   {
+    "w_alta": 0.1,
+    "peaje": 0.2,
+    "retorno": 0.2,
+    "efecto_prospeccion": 0.15,
+    "rho": 1.0
+   },
+   {
+    "w_alta": 0.1,
+    "peaje": 0.2,
+    "retorno": 0.2,
+    "efecto_prospeccion": 0.3,
+    "rho": 0.5
+   },
+   {
+    "w_alta": 0.1,
+    "peaje": 0.2,
+    "retorno": 0.2,
+    "efecto_prospeccion": 0.3,
+    "rho": 1.0
+   },
+   {
+    "w_alta": 0.1,
+    "peaje": 0.2,
+    "retorno": 0.4,
+    "efecto_prospeccion": 0.05,
+    "rho": 0.5
+   },
+   {
+    "w_alta": 0.1,
+    "peaje": 0.2,
+    "retorno": 0.4,
+    "efecto_prospeccion": 0.05,
+    "rho": 1.0
+   },
+   {
+    "w_alta": 0.1,
+    "peaje": 0.2,
+    "retorno": 0.4,
+    "efecto_prospeccion": 0.15,
+    "rho": 0.5
+   },
+   {
+    "w_alta": 0.1,
+    "peaje": 0.2,
+    "retorno": 0.4,
+    "efecto_prospeccion": 0.15,
+    "rho": 1.0
+   },
+   {
+    "w_alta": 0.1,
+    "peaje": 0.2,
+    "retorno": 0.4,
+    "efecto_prospeccion": 0.3,
+    "rho": 0.5
+   },
+   {
+    "w_alta": 0.1,
+    "peaje": 0.2,
+    "retorno": 0.4,
+    "efecto_prospeccion": 0.3,
+    "rho": 1.0
+   },
+   {
+    "w_alta": 0.3,
+    "peaje": 0.2,
+    "retorno": 0,
+    "efecto_prospeccion": 0.05,
+    "rho": 0.5
+   },
+   {
+    "w_alta": 0.3,
+    "peaje": 0.2,
+    "retorno": 0,
+    "efecto_prospeccion": 0.05,
+    "rho": 1.0
+   },
+   {
+    "w_alta": 0.3,
+    "peaje": 0.2,
+    "retorno": 0,
+    "efecto_prospeccion": 0.15,
+    "rho": 0.5
+   },
+   {
+    "w_alta": 0.3,
+    "peaje": 0.2,
+    "retorno": 0,
+    "efecto_prospeccion": 0.15,
+    "rho": 1.0
+   },
+   {
+    "w_alta": 0.3,
+    "peaje": 0.2,
+    "retorno": 0,
+    "efecto_prospeccion": 0.3,
+    "rho": 0.5
+   },
+   {
+    "w_alta": 0.3,
+    "peaje": 0.2,
+    "retorno": 0,
+    "efecto_prospeccion": 0.3,
+    "rho": 1.0
+   },
+   {
+    "w_alta": 0.3,
+    "peaje": 0.2,
+    "retorno": 0.2,
+    "efecto_prospeccion": 0.05,
+    "rho": 0.5
+   },
+   {
+    "w_alta": 0.3,
+    "peaje": 0.2,
+    "retorno": 0.2,
+    "efecto_prospeccion": 0.05,
+    "rho": 1.0
+   },
+   {
+    "w_alta": 0.3,
+    "peaje": 0.2,
+    "retorno": 0.2,
+    "efecto_prospeccion": 0.15,
+    "rho": 0.5
+   },
+   {
+    "w_alta": 0.3,
+    "peaje": 0.2,
+    "retorno": 0.2,
+    "efecto_prospeccion": 0.15,
+    "rho": 1.0
+   },
+   {
+    "w_alta": 0.3,
+    "peaje": 0.2,
+    "retorno": 0.2,
+    "efecto_prospeccion": 0.3,
+    "rho": 0.5
+   },
+   {
+    "w_alta": 0.3,
+    "peaje": 0.2,
+    "retorno": 0.2,
+    "efecto_prospeccion": 0.3,
+    "rho": 1.0
+   },
+   {
+    "w_alta": 0.3,
+    "peaje": 0.2,
+    "retorno": 0.4,
+    "efecto_prospeccion": 0.05,
+    "rho": 0.5
+   },
+   {
+    "w_alta": 0.3,
+    "peaje": 0.2,
+    "retorno": 0.4,
+    "efecto_prospeccion": 0.05,
+    "rho": 1.0
+   },
+   {
+    "w_alta": 0.3,
+    "peaje": 0.2,
+    "retorno": 0.4,
+    "efecto_prospeccion": 0.15,
+    "rho": 0.5
+   },
+   {
+    "w_alta": 0.3,
+    "peaje": 0.2,
+    "retorno": 0.4,
+    "efecto_prospeccion": 0.15,
+    "rho": 1.0
+   },
+   {
+    "w_alta": 0.3,
+    "peaje": 0.2,
+    "retorno": 0.4,
+    "efecto_prospeccion": 0.3,
+    "rho": 0.5
+   },
+   {
+    "w_alta": 0.3,
+    "peaje": 0.2,
+    "retorno": 0.4,
+    "efecto_prospeccion": 0.3,
+    "rho": 1.0
+   }
+  ]
+ },
+ "P03": {
+  "coinciden_region": "270/270",
+  "fallos_observados": 36,
+  "signo_indicador_coincide": "270/270",
+  "acierto": true
+ }
+}

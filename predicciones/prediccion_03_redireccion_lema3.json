@@ -5,7 +5,7 @@
   "prediccion": "Por el Lema 3, sesgo_red(B) > sesgo_red(A) si y solo si sum_k w_k [h_k(B) - h_k(A)] g_k(D) > 0. En esta familia eso es 0,7 w_alta (0,955 peaje - 0,15) > 0,0175 (1 - w_alta), que no depende de retorno, efecto_prospeccion ni rho. En la rejilla falla exactamente cuando peaje = 0,2 y w_alta <= 0,3: 36 de 270 casos (2 valores de w x 3 de retorno x 3 de efecto x 2 de rho).",
   "criterio_de_acierto": "Acierto si la región observada donde sesgo_red(B) > sesgo_red(A) coincide exactamente con la predicha (270/270) y el signo del indicador sum_k w_k [h_k(B) - h_k(A)] g_k(D) coincide con la comparación en todos los casos.",
   "razonamiento": "h_alta(B) = 0,85 peaje + 0,15 x 0,7 peaje = 0,955 peaje; h_alta(A) = 0,15; h_baja(B) = 0,1 + 0,6 x 0,25 = 0,25; h_baja(A) = 0,6; g_alta(D) = 0,7; g_baja(D) = 0,05. Con peaje 0,2 el umbral es w_alta > 0,379. Con poca intención alta, A desvía más masa (de intención baja) hacia D que B, y eso pesa más que la mejor conversión de la alta.",
-  "resultado": null,
-  "acierto": null,
-  "fichero_resultados": null
+  "resultado": "La región observada coincide con la predicha en 270/270 casos (36 fallos de la comparación, todos en peaje = 0,2 y w_alta <= 0,3) y el signo del indicador coincide en 270/270.",
+  "acierto": true,
+  "fichero_resultados": "simulacion/resultados/fase1a_resumen.json; detalle en fase1a_aleatorios.json y fase1a_prospeccion_peaje.json"
 }
