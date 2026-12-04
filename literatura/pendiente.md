@@ -30,3 +30,9 @@ Estado: solo se han leído resúmenes y páginas de editoriales. **Hay que leer 
 ## Datos
 
 - Criteo Attribution Modeling for Bidding Dataset (2017): 30 días de tráfico con impresiones, clics, conversiones y atribución. Hugging Face: `criteo/criteo-attribution-dataset`. Licencia CC BY-NC-SA 4.0. Paper: arXiv:1707.06409.
+
+## Preguntas abiertas para la revisión (añadidas en la fase 1a)
+
+- ¿Está escrito que el removal effect con ρ = 0 (sin redirección) es la fracción de conversiones cuyo recorrido contiene el canal
+  (`teoria/orden_superior.md`, Teorema 3)? Relación con la atribución "any-touch" y con lo que dice Anderl et al. (2016) sobre el orden de la cadena.
+- ¿Alguien relaciona explícitamente la heterogeneidad latente de clientes con la necesidad de cadenas de orden superior en atribución?

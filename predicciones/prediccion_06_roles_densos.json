@@ -1,0 +1,13 @@
+{
+  "id": "P06",
+  "fecha": "2026-12-04",
+  "tipo": "predicción empírica",
+  "escenario": "simulacion/barrido_orden.py::bloque_P06: aleatorio_denso con K = 2 (500 sorteos, 4 canales, ciclos, semilla 20261207); cadena de primer orden",
+  "prediccion": "El signo de P02(i) se mantiene en grafos densos con ciclos: (i) sesgo_het(prospección) > 0 en al menos el 70 % de los sorteos; (ii) sesgo_het(prospección) > sesgo_het(peaje) en al menos el 75 %.",
+  "definiciones": "Intención alta = el tipo con mayor p(P_k). Composición de un canal c: pi_alta(c) = w_alta v_alta(c) / sum_k w_k v_k(c). Prospección = canal con menor pi_alta (visitantes sobre todo de intención baja). Peaje = canal con mayor pi_alta. Se calculan con los primitivos (simulacion/escenarios.py::roles_prospeccion_peaje), sin mirar ningún sesgo. En la familia prospeccion_peaje esta definición asigna A y B (comprobado en un escenario en tests/test_escenarios.py).",
+  "criterio_de_acierto": "Acierto si (i) >= 70 % y (ii) >= 75 %. Se reporta además por terciles de |p_alta - p_baja| (descriptivo, no forma parte del criterio).",
+  "razonamiento": "Por el Teorema 2, el término de un estado j es positivo cuando el tipo que mejor convierte en j está sobrerrepresentado entre quienes llegan sin pasar por c. Si c tiene visitantes sobre todo de intención baja, quienes llegan a j después de c también lo son, y la intención alta suele convertir mejor. En grafos aleatorios la intención alta no convierte mejor en todos los estados y los tipos pueden parecerse mucho, así que se espera ruido: de ahí umbrales del 70-75 % y no del 100 %.",
+  "resultado": null,
+  "acierto": null,
+  "fichero_resultados": null
+}

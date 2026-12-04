@@ -274,3 +274,68 @@ def sesgo_redireccion_lema3(matrices, pesos, canal: int, rho: float, destino: in
     """ρ Σ_k w_k h_k(c) g_k(r) / p̄ (Lema 3). Solo es el sesgo si desde `destino` no se puede llegar a `canal`."""
     total = sum(w * prob_llegar(P, canal) * prob_conversion(P, inicio=destino) for P, w in zip(matrices, pesos))
     return rho * total / prob_conversion_mezcla(matrices, pesos)
+
+
+# --------------------------------------------------------------------------- orden superior (teoria/orden_superior.md)
+
+def levantar(matrices, n: int):
+    """Cadenas levantadas a ventanas de los n últimos estados.
+
+    Devuelve (ventanas, [L_k]). Las ventanas son tuplas de estados; la 0 es (START,). Los dos últimos estados de cada
+    L_k son CONV y NULL, así que L_k sigue la convención del módulo y sirve con cadena_agregada, prob_conversion, etc.
+    Solo se incluyen ventanas alcanzables con alguno de los tipos.
+    """
+    if n < 1:
+        raise ValueError("El orden debe ser >= 1.")
+    trans, conv, null = indices(matrices[0])
+    soporte = sum(matrices) > 0
+    ventanas, pos, cola = [(START,)], {(START,): 0}, [(START,)]
+    while cola:
+        h = cola.pop()
+        for s in trans:
+            if soporte[h[-1], s]:
+                g = (h + (s,))[-n:]
+                if g not in pos:
+                    pos[g] = len(ventanas)
+                    ventanas.append(g)
+                    cola.append(g)
+    T = len(ventanas)
+    levantadas = []
+    for P in matrices:
+        L = np.zeros((T + 2, T + 2))
+        for h, i in pos.items():
+            for s in trans:
+                if P[h[-1], s] > 0:
+                    L[i, pos[(h + (s,))[-n:]]] += P[h[-1], s]
+            L[i, T] = P[h[-1], conv]
+            L[i, T + 1] = P[h[-1], null]
+        L[T, T] = L[T + 1, T + 1] = 1.0
+        levantadas.append(L)
+    return ventanas, levantadas
+
+
+def cadena_orden_n(matrices, pesos, n: int):
+    """P̄^{(n)}: límite del EMV de orden n con los recorridos mezclados. Devuelve (ventanas, P̄^{(n)})."""
+    ventanas, levantadas = levantar(matrices, n)
+    return ventanas, cadena_agregada(levantadas, pesos)
+
+
+def quitar_a_null_orden_n(Pn: np.ndarray, ventanas, canal: int) -> np.ndarray:
+    """RE_null en la cadena de ventanas: toda ventana que termina en el canal va a NULL."""
+    _, _, null = indices(Pn)
+    Pn = Pn.copy()
+    for i, h in enumerate(ventanas):
+        if h[-1] == canal:
+            Pn[i] = 0.0
+            Pn[i, null] = 1.0
+    return Pn
+
+
+def re_null_orden_n(matrices, pesos, canal: int, n: int) -> float:
+    ventanas, Pn = cadena_orden_n(matrices, pesos, n)
+    return 1.0 - prob_conversion(quitar_a_null_orden_n(Pn, ventanas, canal)) / prob_conversion(Pn)
+
+
+def sesgo_heterogeneidad_orden_n(matrices, pesos, canal: int, n: int) -> float:
+    """RE_null^{(n)}(c) - θ_c(0)."""
+    return re_null_orden_n(matrices, pesos, canal, n) - re_null_tipo_a_tipo(matrices, pesos, canal)

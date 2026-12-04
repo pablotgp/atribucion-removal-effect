@@ -27,3 +27,10 @@ def test_aleatorios_reproducibles_y_estocasticos():
         assert all(np.array_equal(a, b) for a, b in zip(t1, t2)) and w1 == w2
         for P in t1:
             c.comprobar_estocastica(P)
+
+
+def test_roles_en_prospeccion_peaje_reconocen_a_y_b():
+    """En la familia construida a mano, la definición general asigna A a prospección y B a peaje."""
+    tipos, pesos = e.prospeccion_peaje(.3, .8, 0, .15)
+    prosp, peaje, alta, _ = e.roles_prospeccion_peaje(tipos, pesos)
+    assert (prosp, peaje, alta) == (e.A, e.B, 0)

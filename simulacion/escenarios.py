@@ -103,3 +103,25 @@ def aleatorio_terminales(rng: np.random.Generator, n_canales: int):
         tipos.append(matriz(filas, n_canales))
     pesos = rng.dirichlet(np.ones(2))
     return tipos, list(pesos)
+
+
+# --------------------------------------------------------------------------- roles en grafos aleatorios (P06)
+
+def roles_prospeccion_peaje(tipos, pesos):
+    """Define 'prospección' y 'peaje' en un DGP con K = 2 a partir de los primitivos, sin mirar ningún sesgo.
+
+    - Tipo de intención alta: el de mayor p(P_k).
+    - Composición de un canal: π_alta(c) = w_alta v_alta(c) / Σ_k w_k v_k(c), la fracción de sus visitas que son de
+      intención alta.
+    - Prospección: el canal con menor π_alta (sus visitantes son sobre todo de intención baja).
+    - Peaje: el canal con mayor π_alta (sus visitantes son sobre todo de intención alta).
+    Devuelve (prospeccion, peaje, alta, composiciones).
+    """
+    from simulacion.cadena import prob_conversion, visitas_esperadas
+    if len(tipos) != 2:
+        raise ValueError("Los roles se definen para K = 2.")
+    alta = int(np.argmax([prob_conversion(P) for P in tipos]))
+    m = tipos[0].shape[0] - 3
+    v = [visitas_esperadas(P) for P in tipos]
+    comp = {ch: pesos[alta] * v[alta][ch] / sum(pesos[k] * v[k][ch] for k in range(2)) for ch in range(1, m + 1)}
+    return min(comp, key=comp.get), max(comp, key=comp.get), alta, comp
