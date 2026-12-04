@@ -134,6 +134,15 @@ def main():
             r["diagnostico"] = next(csv.DictReader(f))
     r["P09"] = evaluar_P09(r)
     r["rho_perdida_puesto"] = {f"lambda{l}": rho_perdida_puesto(r, l) for l in (1, 2)}
+    # λ "conservador" para el líder de cada par: sus redirigidos convierten en el destino como hoy convierten sus
+    # recorridos (conversión de los recorridos que pasan por c / ḡ(destino)). Con λ común, ρ*(λ) = ρ*(1)/λ.
+    for p in r["ruptura"]["pares"]:
+        c = p["lider"]
+        conv_c = r["recorridos_conv_con_c"][c] / (r["T"][c] * r["N"])
+        lam = conv_c / r["ruptura"]["canales"][c]["g_bar_destino"]
+        p["conversion_recorridos_lider"] = conv_c
+        p["lambda_propio_lider"] = lam
+        p["rho_lambda_propio_lider"] = p["rho_lambda1"] / lam
     salida = Path(sys.argv[2]) if len(sys.argv) > 2 else RAIZ / "ilustracion" / "resultados_ga.json"
     salida.write_text(json.dumps(a_json(r), indent=1, ensure_ascii=False), encoding="utf-8")
     figura(r, salida.with_name("figura_ranking_rho.png"))

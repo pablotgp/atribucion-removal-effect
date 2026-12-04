@@ -1,0 +1,14 @@
+{
+ "fecha": "2026-12-05",
+ "limite_bytes": 10737418240,
+ "consultas": {
+  "recorridos": {
+   "bytes": 44108209,
+   "GiB": 0.0411
+  },
+  "diagnostico": {
+   "bytes": 26188973,
+   "GiB": 0.0244
+  }
+ }
+}

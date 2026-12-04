@@ -56,5 +56,36 @@ Las consultas están en `ilustracion/consultas_ga.sql`. Antes de ejecutarlas se 
 
 | Consulta | Bytes procesados (dry run) | Fecha |
 |---|---|---|
-| recorridos agregados | pendiente | |
-| diagnóstico de construcción | pendiente | |
+| recorridos agregados | 44 108 209 bytes (0,041 GiB) | 2026-12-05 |
+| diagnóstico de construcción | 26 188 973 bytes (0,024 GiB) | 2026-12-05 |
+
+Total ≈ 0,065 GiB, muy por debajo del nivel gratuito. Detalle en `ilustracion/costes_ga.json`.
+
+## Resultados (`ilustracion/resultados_ga.json`  figura `ilustracion/figura_ranking_rho.png`)
+
+**Construcción** (`datos/ga_diagnostico.csv`): 903 653 sesiones de 714 167 visitantes. Se excluyen 12 544 visitantes con
+censura por la izquierda y 11 112 sesiones posteriores a la primera compra. Quedan 701 623 recorridos (9 086 con
+compra; p̄ = 1,29 %). El recorrido más largo tiene 153 sesiones. Entran en los pares 6 canales con al menos 30
+conversiones: Affiliates (12) y (Other) (1) quedan fuera.
+
+| Canal | θ_c(0) | T(c) | RE_null orden 1 | orden 2 | orden 3 |
+|---|---|---|---|---|---|
+| Referral | 44,8 % | 8,5 % | 43,8 % | 44,5 % | 44,7 % |
+| Organic Search | 36,3 % | 44,0 % | 35,9 % | 36,7 % | 36,5 % |
+| Direct | 22,7 % | 15,2 % | 19,9 % | 22,3 % | 22,6 % |
+| Paid Search | 5,7 % | 2,6 % | 4,8 % | 5,7 % | 5,8 % |
+| Display | 1,9 % | 0,5 % | 1,3 % | 1,7 % | 1,8 % |
+| Social | 1,2 % | 30,1 % | 1,4 % | 1,4 % | 1,3 % |
+
+**Orden de la cadena:** aquí el RE_null de orden 1 ya está cerca de θ_c(0) (error medio 0,0097), y baja a 0,0012 con orden 3.
+El sesgo de primer orden solo invierte un par: con orden 1, Social (1,4 %) queda por encima de Display (1,3 %), al revés que en
+θ_c(0) (1,2 % frente a 1,9 %). Con orden 2 y 3 el orden ya coincide.
+
+**Fragilidad:** con λ = 1 hay 3 pares frágiles de 15, todos con Organic Search como líder. El más frágil es Organic Search > Direct:
+ρ* = 0,187 (λ = 1) y 0,093 (λ = 2). Los recorridos que pasan por Organic Search convierten un
+1,07 %, frente al 2,71 % de las entradas en Direct,
+así que λ = 1 puede ser generoso para este canal. Con el λ conservador, en el que los redirigidos convierten como hoy
+(λ = 0,394), ρ* = 0,474.
+
+**Limitaciones:** desde Direct se puede volver a los demás canales, así que (S) no se cumple y el Lema 3′ es una aproximación.
+ρ y λ se suponen comunes a cada par. No hay verdad con la que comparar: es una ilustración de sensibilidad, no una estimación.

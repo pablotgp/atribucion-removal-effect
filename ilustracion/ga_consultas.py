@@ -8,6 +8,7 @@ No ejecuta nada si algún dry run supera LIMITE_BYTES.
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -24,16 +25,36 @@ LIMITE_BYTES = 10 * 2**30  # 10 GiB, muy por debajo del nivel gratuito (1 TiB al
 
 def consultas() -> dict[str, str]:
     bloques = re.split(r"^-- @@ (\w+)\s*$", SQL.read_text(encoding="utf-8"), flags=re.M)
-    return {bloques[i]: bloques[i + 1].strip() for i in range(1, len(bloques), 2)}
+    # En una sola línea: bq.cmd (Windows) corta los argumentos en el primer salto de línea.
+    # Las consultas no tienen comentarios "--" dentro, así que unir líneas no cambia su significado.
+    return {bloques[i]: " ".join(l.strip() for l in bloques[i + 1].strip().splitlines() if l.strip())
+            for i in range(1, len(bloques), 2)}
+
+
+def directorio_sdk() -> str | None:
+    """bin del Cloud SDK en ruta corta (bq.cmd falla con espacios en la ruta, p. ej. una carpeta de usuario con un espacio)."""
+    exe = shutil.which("bq")
+    carpeta = Path(exe).parent if exe else Path(os.environ.get("LOCALAPPDATA", "")) / "Google/Cloud SDK/google-cloud-sdk/bin"
+    if not (carpeta / ("bq.cmd" if os.name == "nt" else "bq")).exists():
+        return None
+    if os.name != "nt":
+        return str(carpeta)
+    import ctypes
+    buf = ctypes.create_unicode_buffer(1024)
+    ctypes.windll.kernel32.GetShortPathNameW(str(carpeta), buf, 1024)
+    return buf.value
 
 
 def bq(*args: str) -> str:
-    exe = shutil.which("bq")
-    if exe is None:
+    carpeta = directorio_sdk()
+    if carpeta is None:
         sys.exit("No se encuentra el CLI bq: instala Google Cloud SDK y autentícate.")
-    r = subprocess.run([exe, *args], capture_output=True, text=True)
+    entorno = {**os.environ, "PATH": carpeta + os.pathsep + os.environ.get("PATH", "")}
+    exe = os.path.join(carpeta, "bq.cmd" if os.name == "nt" else "bq")
+    r = subprocess.run([exe, *args], capture_output=True, text=True, env=entorno, stdin=subprocess.DEVNULL)
     if r.returncode != 0:
-        sys.exit(r.stderr or r.stdout)
+        util = [l for l in (r.stdout + "\n" + r.stderr).splitlines() if l.strip() and "warn" not in l.lower()]
+        sys.exit("bq falló:\n" + "\n".join(util))
     return r.stdout
 
 

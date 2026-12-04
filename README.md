@@ -36,6 +36,12 @@ not that anything empirical was predicted):
   and "more than the toll channel" in 68.0 % (threshold 75 %). **Failed**; it is a tendency that grows with how different the types are.
 - P08: in the prospecting/toll family, prefix adjustment recovers a median 9.8 % of λ − 1 for the toll channel
   (0 % when the toll share is 0.8, at most 64.4 %). Passed, with part (c) exactly at its threshold (108/135).
+- P09 (illustration with real data, Google Analytics Sample): Referral first; RE error shrinks with chain order; 3 fragile
+  pairs with λ = 1, all led by Organic Search. Passed. There is no ground truth here: this is a sensitivity illustration.
+
+**Illustration (`ilustracion/recorridos_ga.md`).** In the Google Merchandise Store sample, 36.3 % of converting journeys
+touch Organic Search (second after Referral). Direct overtakes it if 18.7 % of organic visitors would come back directly and
+convert like the average Direct entry (λ = 1), or 47.4 % if they convert as they do today (λ = 0.394).
 
 ## Reproduce
 
@@ -45,6 +51,8 @@ python exploracion/juguete.py
 python -m simulacion.barrido_fase1a
 python -m simulacion.barrido_orden
 python -m simulacion.barrido_lambda
+python ilustracion/ga_consultas.py ejecutar   # requires bq + a Google Cloud project
+python -m ilustracion.ga_analisis
 pytest
 ```
 
@@ -82,5 +90,11 @@ cumplan muestra que demostración y código coinciden, no que se haya acertado n
   "más que el peaje" en el 68,0 % (umbral 75 %). **Fallo**; es una tendencia que crece con lo distintos que son los tipos.
 - P08: en la familia prospección/peaje, el ajuste por prefijo recupera una mediana del 9,8 % de λ − 1 en el canal peaje
   (0 % con peaje 0,8; como mucho 64,4 %). Se cumple, con la parte (c) justo en el umbral (108/135).
+- P09 (ilustración con datos reales, Google Analytics Sample): Referral primero; el error del RE baja con el orden; 3 pares
+  frágiles con λ = 1, todos con Organic Search como líder. Se cumple. Aquí no hay verdad: es una ilustración de sensibilidad.
+
+**Ilustración (`ilustracion/recorridos_ga.md`).** En la muestra de la Google Merchandise Store, el 36,3 % de los recorridos con
+compra pasa por Organic Search (segundo tras Referral). Direct lo adelanta si el 18,7 % de quienes llegan por búsqueda orgánica
+volviera directamente y convirtiera como la entrada media en Direct (λ = 1), o el 47,4 % si convierten como hoy (λ = 0,394).
 
 Autor: Pablo Antonio García Pastor.

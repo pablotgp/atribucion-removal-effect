@@ -1,0 +1,359 @@
+{
+ "N": 701623,
+ "conversiones": 9086,
+ "p_bar": 0.012949974558986806,
+ "longitud_maxima": 153,
+ "canales_incluidos": [
+  "Direct",
+  "Display",
+  "Organic Search",
+  "Paid Search",
+  "Referral",
+  "Social"
+ ],
+ "theta0": {
+  "(Other)": 0.00011005943209333039,
+  "Affiliates": 0.0013207131851199648,
+  "Direct": 0.22650231124807396,
+  "Display": 0.01926040061633282,
+  "Organic Search": 0.36264582874752366,
+  "Paid Search": 0.057340964120625136,
+  "Referral": 0.4478318291877614,
+  "Social": 0.012216596962359674
+ },
+ "T": {
+  "(Other)": 0.000112596080801228,
+  "Affiliates": 0.018998807051650246,
+  "Direct": 0.1520446165533342,
+  "Display": 0.005262085193900428,
+  "Organic Search": 0.4396207079870529,
+  "Paid Search": 0.025801605705628235,
+  "Referral": 0.08521812996438258,
+  "Social": 0.30123157308127013
+ },
+ "recorridos_conv_con_c": {
+  "(Other)": 1,
+  "Affiliates": 12,
+  "Direct": 2058,
+  "Display": 175,
+  "Organic Search": 3295,
+  "Paid Search": 521,
+  "Referral": 4069,
+  "Social": 111
+ },
+ "re_null": {
+  "orden1": {
+   "(Other)": 0.00021695917947273102,
+   "Affiliates": 0.005285268114755937,
+   "Direct": 0.19930906858670705,
+   "Display": 0.012799318767662493,
+   "Organic Search": 0.35887170809747326,
+   "Paid Search": 0.047756860370284704,
+   "Referral": 0.4384925009107309,
+   "Social": 0.013865616905385014
+  },
+  "orden2": {
+   "(Other)": 0.00021417518110344869,
+   "Affiliates": 0.004501440881064966,
+   "Direct": 0.22318760519506986,
+   "Display": 0.017342326329488955,
+   "Organic Search": 0.3674151922647584,
+   "Paid Search": 0.057131843164989204,
+   "Referral": 0.44543871700951854,
+   "Social": 0.013666543161713562
+  },
+  "orden3": {
+   "(Other)": 0.0001907625335044738,
+   "Affiliates": 0.003624165813012281,
+   "Direct": 0.22643759841019995,
+   "Display": 0.01825755006576435,
+   "Organic Search": 0.3654971084247939,
+   "Paid Search": 0.05787445801146163,
+   "Referral": 0.446603538519157,
+   "Social": 0.013438081773682664
+  }
+ },
+ "ruptura": {
+  "canales": {
+   "Direct": {
+    "theta0": 0.22650231124807396,
+    "T": 0.1520446165533342,
+    "destino": "Organic Search",
+    "g_bar_destino": 0.016266284502092998,
+    "a_lambda1": 0.19098114661174082,
+    "a_lambda2": 0.38196229322348163
+   },
+   "Display": {
+    "theta0": 0.01926040061633282,
+    "T": 0.005262085193900428,
+    "destino": "Direct",
+    "g_bar_destino": 0.027094963683294317,
+    "a_lambda1": 0.011009751917094721,
+    "a_lambda2": 0.022019503834189443
+   },
+   "Organic Search": {
+    "theta0": 0.36264582874752366,
+    "T": 0.4396207079870529,
+    "destino": "Direct",
+    "g_bar_destino": 0.027094963683294317,
+    "a_lambda1": 0.9198093064257942,
+    "a_lambda2": 1.8396186128515883
+   },
+   "Paid Search": {
+    "theta0": 0.057340964120625136,
+    "T": 0.025801605705628235,
+    "destino": "Direct",
+    "g_bar_destino": 0.027094963683294317,
+    "a_lambda1": 0.05398416548081411,
+    "a_lambda2": 0.10796833096162822
+   },
+   "Referral": {
+    "theta0": 0.4478318291877614,
+    "T": 0.08521812996438258,
+    "destino": "Direct",
+    "g_bar_destino": 0.027094963683294317,
+    "a_lambda1": 0.17830012916441232,
+    "a_lambda2": 0.35660025832882464
+   },
+   "Social": {
+    "theta0": 0.012216596962359674,
+    "T": 0.30123157308127013,
+    "destino": "Direct",
+    "g_bar_destino": 0.027094963683294317,
+    "a_lambda1": 0.6302605843526236,
+    "a_lambda2": 1.260521168705247
+   }
+  },
+  "pares": [
+   {
+    "lider": "Referral",
+    "segundo": "Organic Search",
+    "delta_theta0": 0.08518600044023772,
+    "rho_lambda1": Infinity,
+    "rho_lambda2": Infinity,
+    "conversion_recorridos_lider": 0.06805372045960094,
+    "lambda_propio_lider": 2.5116741714461193,
+    "rho_lambda_propio_lider": Infinity
+   },
+   {
+    "lider": "Referral",
+    "segundo": "Direct",
+    "delta_theta0": 0.22132951793968741,
+    "rho_lambda1": Infinity,
+    "rho_lambda2": Infinity,
+    "conversion_recorridos_lider": 0.06805372045960094,
+    "lambda_propio_lider": 2.5116741714461193,
+    "rho_lambda_propio_lider": Infinity
+   },
+   {
+    "lider": "Referral",
+    "segundo": "Paid Search",
+    "delta_theta0": 0.39049086506713626,
+    "rho_lambda1": 3.141116019990731,
+    "rho_lambda2": 1.5705580099953655,
+    "conversion_recorridos_lider": 0.06805372045960094,
+    "lambda_propio_lider": 2.5116741714461193,
+    "rho_lambda_propio_lider": 1.2506064901651655
+   },
+   {
+    "lider": "Referral",
+    "segundo": "Display",
+    "delta_theta0": 0.42857142857142855,
+    "rho_lambda1": 2.5618414855855103,
+    "rho_lambda2": 1.2809207427927551,
+    "conversion_recorridos_lider": 0.06805372045960094,
+    "lambda_propio_lider": 2.5116741714461193,
+    "rho_lambda_propio_lider": 1.019973655305181
+   },
+   {
+    "lider": "Referral",
+    "segundo": "Social",
+    "delta_theta0": 0.4356152322254017,
+    "rho_lambda1": Infinity,
+    "rho_lambda2": Infinity,
+    "conversion_recorridos_lider": 0.06805372045960094,
+    "lambda_propio_lider": 2.5116741714461193,
+    "rho_lambda_propio_lider": Infinity
+   },
+   {
+    "lider": "Organic Search",
+    "segundo": "Direct",
+    "delta_theta0": 0.1361435174994497,
+    "rho_lambda1": 0.18679782835803727,
+    "rho_lambda2": 0.09339891417901863,
+    "conversion_recorridos_lider": 0.010682513746239236,
+    "lambda_propio_lider": 0.39426196953442133,
+    "rho_lambda_propio_lider": 0.47379114089706476
+   },
+   {
+    "lider": "Organic Search",
+    "segundo": "Paid Search",
+    "delta_theta0": 0.30530486462689854,
+    "rho_lambda1": 0.3526172320356536,
+    "rho_lambda2": 0.1763086160178268,
+    "conversion_recorridos_lider": 0.010682513746239236,
+    "lambda_propio_lider": 0.39426196953442133,
+    "rho_lambda_propio_lider": 0.8943729278582323
+   },
+   {
+    "lider": "Organic Search",
+    "segundo": "Display",
+    "delta_theta0": 0.34338542813119083,
+    "rho_lambda1": 0.37784506652495703,
+    "rho_lambda2": 0.18892253326247851,
+    "conversion_recorridos_lider": 0.010682513746239236,
+    "lambda_propio_lider": 0.39426196953442133,
+    "rho_lambda_propio_lider": 0.9583604195229614
+   },
+   {
+    "lider": "Organic Search",
+    "segundo": "Social",
+    "delta_theta0": 0.350429231785164,
+    "rho_lambda1": 1.210259984143907,
+    "rho_lambda2": 0.6051299920719535,
+    "conversion_recorridos_lider": 0.010682513746239236,
+    "lambda_propio_lider": 0.39426196953442133,
+    "rho_lambda_propio_lider": 3.0696848229442133
+   },
+   {
+    "lider": "Direct",
+    "segundo": "Paid Search",
+    "delta_theta0": 0.16916134712744882,
+    "rho_lambda1": 1.2347815676739835,
+    "rho_lambda2": 0.6173907838369918,
+    "conversion_recorridos_lider": 0.019291700256847708,
+    "lambda_propio_lider": 1.1859930431172174,
+    "rho_lambda_propio_lider": 1.041137277187168
+   },
+   {
+    "lider": "Direct",
+    "segundo": "Display",
+    "delta_theta0": 0.20724191063174113,
+    "rho_lambda1": 1.1515269467315312,
+    "rho_lambda2": 0.5757634733657656,
+    "conversion_recorridos_lider": 0.019291700256847708,
+    "lambda_propio_lider": 1.1859930431172174,
+    "rho_lambda_propio_lider": 0.970939040000524
+   },
+   {
+    "lider": "Direct",
+    "segundo": "Social",
+    "delta_theta0": 0.2142857142857143,
+    "rho_lambda1": Infinity,
+    "rho_lambda2": Infinity,
+    "conversion_recorridos_lider": 0.019291700256847708,
+    "lambda_propio_lider": 1.1859930431172174,
+    "rho_lambda_propio_lider": Infinity
+   },
+   {
+    "lider": "Paid Search",
+    "segundo": "Display",
+    "delta_theta0": 0.038080563504292314,
+    "rho_lambda1": 0.8861217721523802,
+    "rho_lambda2": 0.4430608860761901,
+    "conversion_recorridos_lider": 0.028779760260730265,
+    "lambda_propio_lider": 1.0621811712733435,
+    "rho_lambda_propio_lider": 0.8342472980292964
+   },
+   {
+    "lider": "Paid Search",
+    "segundo": "Social",
+    "delta_theta0": 0.04512436715826546,
+    "rho_lambda1": Infinity,
+    "rho_lambda2": Infinity,
+    "conversion_recorridos_lider": 0.028779760260730265,
+    "lambda_propio_lider": 1.0621811712733435,
+    "rho_lambda_propio_lider": Infinity
+   },
+   {
+    "lider": "Display",
+    "segundo": "Social",
+    "delta_theta0": 0.007043803653973144,
+    "rho_lambda1": Infinity,
+    "rho_lambda2": Infinity,
+    "conversion_recorridos_lider": 0.047399783315276264,
+    "lambda_propio_lider": 1.7493946059245356,
+    "rho_lambda_propio_lider": Infinity
+   }
+  ]
+ },
+ "diagnostico": {
+  "sesiones": "903653",
+  "sesiones_con_compra": "11552",
+  "visitantes": "714167",
+  "visitantes_censura_izquierda": "12544",
+  "sesiones_tras_compra": "11112"
+ },
+ "P09": {
+  "primero": "Referral",
+  "error_medio_re_vs_theta0": {
+   "1": 0.009666816188413982,
+   "2": 0.002342387198385892,
+   "3": 0.0011503520727460914
+  },
+  "n_pares": 15,
+  "fragiles_lambda1": [
+   [
+    "Organic Search",
+    "Direct",
+    0.18679782835803727
+   ],
+   [
+    "Organic Search",
+    "Paid Search",
+    0.3526172320356536
+   ],
+   [
+    "Organic Search",
+    "Display",
+    0.37784506652495703
+   ]
+  ],
+  "fragiles_lambda2": [
+   [
+    "Organic Search",
+    "Direct",
+    0.09339891417901863
+   ],
+   [
+    "Organic Search",
+    "Paid Search",
+    0.1763086160178268
+   ],
+   [
+    "Organic Search",
+    "Display",
+    0.18892253326247851
+   ],
+   [
+    "Paid Search",
+    "Display",
+    0.4430608860761901
+   ]
+  ],
+  "partes": {
+   "a_referral_primero": true,
+   "b_error_decrece_1_2_3": true,
+   "c_al_menos_3_fragiles_lambda1": true,
+   "c_lider_fragil_con_a_mayor_que_theta0": true,
+   "d_primero_robusto_lambda2": true
+  },
+  "acierto": true
+ },
+ "rho_perdida_puesto": {
+  "lambda1": {
+   "Referral": 2.5618414855855103,
+   "Organic Search": 0.18679782835803727,
+   "Direct": 1.1515269467315312,
+   "Paid Search": 0.8861217721523802,
+   "Display": Infinity
+  },
+  "lambda2": {
+   "Referral": 1.2809207427927551,
+   "Organic Search": 0.09339891417901863,
+   "Direct": 0.5757634733657656,
+   "Paid Search": 0.4430608860761901,
+   "Display": Infinity
+  }
+ }
+}
