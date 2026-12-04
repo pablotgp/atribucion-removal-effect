@@ -1,0 +1,11 @@
+{
+  "id": "P01",
+  "fecha": "2026-12-04",
+  "escenario": "simulacion/barrido_fase1a.py: familias aleatorio_denso (K=2 y K=3, 4 canales, 150 sorteos cada una), aleatorio_terminales (K=2, 4 canales, 300 sorteos), semilla 20261204; y rejilla prospeccion_peaje (135 escenarios x rho en {0,5; 1}, núcleo = D)",
+  "prediccion": "Los resultados de teoria/heterogeneidad.md se cumplen numéricamente: (a) Lema 2: theta_c(0) = RE_null tipo a tipo en todas las familias; (b) Teorema 1: sesgo_het = [p(P~) - p(P̄^(c))]/p̄ en todas; (c) en aleatorio_terminales la fórmula del Teorema 2 es válida y exacta para todos los canales, y el sesgo es 0 para los canales terminales; (d) Corolario 1: sesgo_het = 0 siempre que ningún estado viole (C); (e) Lema 3 exacto siempre que el núcleo sea terminal; en prospeccion_peaje: (f) sesgo_het(B) = 0 cuando retorno = 0; (g) cuando retorno > 0, signo de sesgo_het(B) = signo((1 - peaje)/peaje - 0,64), es decir positivo con peaje 0,2 y 0,5 y negativo con peaje 0,8; (h) sesgo_het(A) > 0 cuando retorno = 0.",
+  "criterio_de_acierto": "Todas las partes (a)-(h) se cumplen en el 100 % de los casos, con tolerancia absoluta 1e-10 en las igualdades. Un solo caso fuera es un fallo y se investiga.",
+  "razonamiento": "Son consecuencias de demostraciones (Lemas 1-3, Teoremas 1-2, Corolario 1). (g) y (h) salen de aplicar el Teorema 2 a la familia: en (g) el único estado afectado es D y el signo depende de si la intención alta está sobrerrepresentada antes o después de B; en (h) la intención alta llega a B y D sobre todo directamente y la baja vía A.",
+  "resultado": null,
+  "acierto": null,
+  "fichero_resultados": null
+}

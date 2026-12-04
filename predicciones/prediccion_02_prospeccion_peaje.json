@@ -1,0 +1,11 @@
+{
+  "id": "P02",
+  "fecha": "2026-12-04",
+  "escenario": "simulacion/escenarios.py::prospeccion_peaje, rejilla de 135 escenarios (w_alta en {0,1;0,3;0,5;0,7;0,9}, peaje en {0,2;0,5;0,8}, retorno en {0;0,2;0,4}, efecto_prospeccion en {0,05;0,15;0,3}), rho en {0,5; 1}, núcleo = D",
+  "prediccion": "Hipótesis de Pablo: el sesgo de heterogeneidad infla sobre todo la prospección (A) y el sesgo de redirección infla sobre todo el peaje (B). Operativamente: (i) sesgo_het(A) > 0 y sesgo_het(A) > sesgo_het(B) en cada escenario; (ii) sesgo_red(B) > sesgo_red(A) en cada escenario y cada rho.",
+  "criterio_de_acierto": "Acierto solo si (i) se cumple en los 135 escenarios y (ii) en los 270 pares escenario-rho. Si no, es un fallo y se reporta la proporción y en qué parámetros falla. Nota: sesgo_red >= 0 siempre (redirigir a D en vez de a NULL solo añade conversiones), así que en (ii) solo tiene contenido la comparación.",
+  "razonamiento": "La intención alta llega a B y D sobre todo directamente y la baja a través de A, así que la cadena agregada atribuye a A conversiones de intención alta (Teorema 2). B es un peaje: la intención alta convierte igual desde D, así que redirigir B a D recupera casi todo. Advertencia registrada antes de ejecutar: la parte (ii) puede decidirse con el Lema 3 (ver P03), que predice que falla en 36 de los 270 casos; por tanto se espera que P02 falle en (ii). La parte (i) sí es incierta cuando retorno > 0.",
+  "resultado": null,
+  "acierto": null,
+  "fichero_resultados": null
+}

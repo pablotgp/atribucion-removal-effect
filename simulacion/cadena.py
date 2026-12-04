@@ -206,3 +206,71 @@ def descomposicion(matrices, pesos, canal: int, rho: float, nucleo) -> dict[str,
         "sesgo_heterogeneidad": re - t0,
         "sesgo_redireccion": t0 - tr,
     }
+
+
+# --------------------------------------------------------------------------- teoría (teoria/heterogeneidad.md)
+
+def cadena_agregada_sin(matrices, pesos, canal: int) -> np.ndarray:
+    """P̃: cadena agregada del mundo sin c, ponderada por las visitas previas a la primera visita a c (Teorema 1)."""
+    return cadena_agregada([quitar_a_null(P, canal) for P in matrices], pesos)
+
+
+def sesgo_heterogeneidad_teorema1(matrices, pesos, canal: int) -> float:
+    """[p(P̃) - p(P̄^{(c)})] / p̄ (Teorema 1)."""
+    Pagr = cadena_agregada(matrices, pesos)
+    Ptil = cadena_agregada_sin(matrices, pesos, canal)
+    return (prob_conversion(Ptil) - prob_conversion(quitar_a_null(Pagr, canal))) / prob_conversion_mezcla(matrices, pesos)
+
+
+def es_terminal(matrices, estado: int) -> bool:
+    """True si el estado va directamente a absorción en todos los tipos."""
+    trans, _, _ = indices(matrices[0])
+    return all(np.allclose(P[estado, trans], 0.0) for P in matrices)
+
+
+def estados_que_violan_C(matrices, pesos, canal: int, tol: float = 1e-12) -> list[int]:
+    """Estados i ≠ c con U(i) > 0 donde P̃(i,·) ≠ P̄(i,·) (falla la condición (C) del Corolario 1)."""
+    trans, _, _ = indices(matrices[0])
+    Pagr = cadena_agregada(matrices, pesos)
+    Ptil = cadena_agregada_sin(matrices, pesos, canal)
+    U = sum(w * visitas_esperadas(quitar_a_null(P, canal)) for P, w in zip(matrices, pesos))
+    return [i for i in trans if i != canal and U[i] > tol and not np.allclose(Pagr[i], Ptil[i], atol=tol)]
+
+
+def sesgo_heterogeneidad_k2_terminales(matrices, pesos, canal: int) -> dict:
+    """Fórmula exacta del Teorema 2 (K = 2).
+
+    Devuelve {'sesgo', 'terminos' (por estado j), 'valida'}; 'valida' es True si todos los estados que violan (C)
+    van directamente a absorción (hipótesis (H)). Si no es válida, el número no tiene por qué ser el sesgo.
+    """
+    if len(matrices) != 2:
+        raise ValueError("La fórmula cerrada es para K = 2.")
+    trans, conv, _ = indices(matrices[0])
+    v = [visitas_esperadas(P) for P in matrices]
+    u = [visitas_esperadas(quitar_a_null(P, canal)) for P in matrices]
+    pbar = prob_conversion_mezcla(matrices, pesos)
+    terminos = {}
+    for j in trans:
+        if j == canal or j == START or not es_terminal(matrices, j):
+            continue
+        x = [pesos[k] * u[k][j] for k in range(2)]
+        y = [pesos[k] * (v[k][j] - u[k][j]) for k in range(2)]
+        V = sum(x) + sum(y)
+        if V <= 0:
+            continue
+        b = [matrices[k][j, conv] for k in range(2)]
+        terminos[j] = (b[0] - b[1]) * (x[0] * y[1] - x[1] * y[0]) / V / pbar
+    violan = estados_que_violan_C(matrices, pesos, canal)
+    valida = all(es_terminal(matrices, i) for i in violan)
+    return {"sesgo": float(sum(terminos.values())), "terminos": terminos, "valida": valida}
+
+
+def prob_llegar(P: np.ndarray, canal: int) -> float:
+    """h(c): probabilidad de visitar alguna vez el canal desde START (= visitas esperadas a c en P^{(c)})."""
+    return float(visitas_esperadas(quitar_a_null(P, canal))[canal])
+
+
+def sesgo_redireccion_lema3(matrices, pesos, canal: int, rho: float, destino: int) -> float:
+    """ρ Σ_k w_k h_k(c) g_k(r) / p̄ (Lema 3). Solo es el sesgo si desde `destino` no se puede llegar a `canal`."""
+    total = sum(w * prob_llegar(P, canal) * prob_conversion(P, inicio=destino) for P, w in zip(matrices, pesos))
+    return rho * total / prob_conversion_mezcla(matrices, pesos)
