@@ -1,6 +1,6 @@
 # Literatura pendiente
 
-Estado: solo se han leído resúmenes y páginas de editoriales. **Hay que leer los papers enteros antes de afirmar que algo no está hecho.**
+Estado: ver `literatura/revision_fase1b.md` (2026-12-05) para lo leído entero y lo leído en parte. Del resto solo se han leído resúmenes y páginas de editoriales. **Hay que leer los papers enteros antes de afirmar que algo no está hecho.**
 
 ## Imprescindibles
 
@@ -9,6 +9,8 @@ Estado: solo se han leído resúmenes y páginas de editoriales. **Hay que leer 
 - **Tao, Chen, Snyder, Kumar, Meisami y Xue (2025).** A graphical point process framework for understanding removal effects in multi-touch attribution. *Management Science*. doi:10.1287/mnsc.2023.00457. Preprint: arXiv:2302.06075. Definen removal effects "directo" y "total" en procesos puntuales. Comprobar qué supuestos causales hacen.
 - **Berman (2018).** Beyond the last touch: attribution in online advertising. *Marketing Science*, 37(5), 771–792. Modelo teórico; last-touch incentiva mostrar anuncios a quien compraría igualmente.
 - **Dalessandro, Perlich, Stitelman y Provost (2012).** Causally motivated attribution for online advertising. ADKDD.
+
+- **Archak, Mirrokni y Muthukrishnan (2010).** Mining advertiser-specific user behavior using adfactors. WWW. Según Anderl et al., prueban que el removal effect (entradas a NULL) es Visit × Eventual Conversion. Leer: es el antecedente del Teorema 3.
 
 ## A revisar
 

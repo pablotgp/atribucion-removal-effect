@@ -22,8 +22,9 @@ de primer orden no hace falta para calcularla, y si se usa, introduce el sesgo d
 heterogeneidad es un error de especificación del orden de la cadena, no un problema de identificación.** La parte que los
 recorridos no identifican es la redirección (ρ).
 
-Pendiente (regla 8): buscar si esto está escrito en la literatura (que el removal effect con ρ = 0 es la fracción de
-conversiones que tocan el canal, y su relación con la atribución "any-touch"). Anotado en `literatura/pendiente.md`.
+**Conocido en sustancia** (`literatura/revision_fase1b.md`): dentro de la cadena es la identidad removal effect =
+Visit × Eventual Conversion (Archak et al. 2010, citado por Anderl et al.), y como valor de coalición aparece en Zhao et al.
+(2018). Lo propio sería solo leerlo como efecto causal bajo ρ = 0 para cualquier DGP. Pendiente leer Archak et al. y Singal et al.
 
 ## 2. La cadena de orden n como límite del EMV
 
