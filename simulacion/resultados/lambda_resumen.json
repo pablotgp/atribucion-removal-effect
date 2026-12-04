@@ -1,0 +1,67 @@
+{
+ "fecha": "2026-12-05",
+ "tau": 0.1,
+ "nota": "exacto, sin muestras; destino D; prefijo = ventana de n estados",
+ "P07": {
+  "lambda_verdadero": 2.135239013638242,
+  "lambda_prefijo": 1.005381306409396,
+  "fraccion_recuperada": 0.004740240904996555,
+  "partes": {
+   "lambda_prefijo_en_[1,000;1,010]": true,
+   "fraccion_recuperada_<_0,05": true,
+   "lambda_verdadero_2,135": true
+  },
+  "acierto": true
+ },
+ "P08": {
+  "mediana_fraccion": 0.0975144978655535,
+  "max_fraccion_peaje_0,8": 0.024103315140703383,
+  "proporcion_prefijo_mas_cerca": 0.8,
+  "por_peaje": {
+   "0.2": {
+    "mediana": 0.16990535642368088,
+    "min": 0.030974936901579177,
+    "max": 0.3069357162156552
+   },
+   "0.5": {
+    "mediana": 0.37696335078534104,
+    "min": 0.07964014453210158,
+    "max": 0.6441778779243157
+   },
+   "0.8": {
+    "mediana": 0.0,
+    "min": -0.11738575876860242,
+    "max": 0.024103315140703383
+   }
+  },
+  "partes": {
+   "peaje_0,8_fraccion_<_0,10_en_todos": true,
+   "mediana_fraccion_<_0,5": true,
+   "prefijo_mas_cerca_que_ingenuo_>=_80%": true
+  },
+  "acierto": true
+ },
+ "juguete_rho": {
+  "rho_ranking_B_A_verdadero": 1.0516396532227665,
+  "rho_ranking_B_A_ingenuo": Infinity,
+  "rho_ranking_B_A_prefijo": Infinity,
+  "B_theta_0": 0.7926853119499315,
+  "B_theta_1_verdadero": 0.06845296303539994,
+  "B_theta_1_ingenuo": 0.45350438452742753,
+  "B_theta_1_prefijo": 0.451679148028744,
+  "B_rho_umbral_verdadero": 0.9564407237375101,
+  "B_rho_umbral_ingenuo": 2.0422295475567274,
+  "B_rho_umbral_prefijo": 2.0312985078768935,
+  "B_componente_prefijo": 0.0010927908920104479,
+  "B_componente_eleccion": 0.22944209413008992,
+  "A_theta_0": 0.24701740661060057,
+  "A_theta_1_verdadero": 0.041658517504400666,
+  "A_theta_1_ingenuo": -0.19861138274985313,
+  "A_theta_1_prefijo": -0.19861138274985313,
+  "A_rho_umbral_verdadero": 0.7159047619047625,
+  "A_rho_umbral_ingenuo": 0.32991002852754037,
+  "A_rho_umbral_prefijo": 0.32991002852754037,
+  "A_componente_prefijo": 0.0,
+  "A_componente_eleccion": -0.13209677419354837
+ }
+}

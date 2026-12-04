@@ -6,7 +6,7 @@
   "prediccion": "El ajuste por prefijo casi no recupera nada de λ: λ_prefijo ≈ 1,005 frente a λ verdadero = 2,135 y λ ingenuo = 1. Fracción recuperada (λ_prefijo − 1)/(λ − 1) ≈ 0,005.",
   "criterio_de_acierto": "Acierto si λ_prefijo está en [1,000; 1,010], la fracción recuperada es < 0,05 y λ verdadero = 2,135239 (±1e-5).",
   "razonamiento": "Cuenta a mano. Prefijos al entrar en B: START (0,295) y START-A (0,132). Al entrar en D: START (0,1) y START-A (0,0465). Las dos distribuciones de prefijos son casi iguales (0,691/0,309 frente a 0,683/0,317), así que reponderar no cambia casi nada: m_D(START) = 0,245, m_D(START, A) = 0,1129, g_pref = 0,2042 frente a ḡ(D) = 0,2031. La selección del tipo de intención alta ocurre en la elección de B desde START (0,75 frente a 0,1 en D), cuando el prefijo aún no tiene información. Viola (I) por construcción.",
-  "resultado": null,
-  "acierto": null,
-  "fichero_resultados": null
+  "resultado": "λ_prefijo = 1.0054, λ verdadero = 2.1352; fracción recuperada = 0.0047. Componente de prefijo 0,0011 frente a componente de elección 0,2294. Coincide con la cuenta a mano.",
+  "acierto": true,
+  "fichero_resultados": "simulacion/resultados/lambda_resumen.json; detalle en lambda_juguete.json y lambda_prospeccion_peaje.json"
 }

@@ -6,7 +6,7 @@
   "prediccion": "(a) Con peaje = 0,8 la fracción recuperada es < 0,10 en todos los escenarios (45). (b) La mediana de la fracción recuperada en los 135 escenarios es < 0,5. (c) Aun así, λ_prefijo está más cerca de λ verdadero que el λ ingenuo (= 1) en al menos el 80 % de los escenarios.",
   "criterio_de_acierto": "Acierto si se cumplen (a), (b) y (c).",
   "razonamiento": "La selección por tipo en B ocurre sobre todo en la elección desde START: con peaje = 0,8 la intención alta elige B frente a D con odds 4 y la baja con odds 1, y el prefijo es START en los dos casos. Con peaje = 0,5 los odds desde START son iguales en los dos tipos y la selección pasa a la elección desde A, también invisible para el prefijo. Lo que el prefijo sí ve (cuánto pasa por A) mueve poco la composición. (c) es la parte más incierta: con retorno > 0 los donantes incluyen entradas en D después de B, que el ajuste descarta, y eso puede alejar la estimación.",
-  "resultado": null,
-  "acierto": null,
-  "fichero_resultados": null
+  "resultado": "(a) Con peaje = 0,8 la fracción máxima es 0.024 (mín. −0,117: el ajuste a veces empeora). (b) Mediana en los 135 escenarios = 0.098; por peaje: 0,170 (0,2), 0,377 (0,5), 0,000 (0,8); máximo global 0.644, con peaje = 0,5. (c) λ_prefijo más cerca que el ingenuo en 108/135 = 80,0 % de los escenarios: pasa justo en el umbral, por un solo escenario.",
+  "acierto": true,
+  "fichero_resultados": "simulacion/resultados/lambda_resumen.json; detalle en lambda_juguete.json y lambda_prospeccion_peaje.json"
 }

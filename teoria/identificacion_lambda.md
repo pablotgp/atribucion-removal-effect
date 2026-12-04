@@ -75,3 +75,25 @@ Con a_c = λ_c ḡ(r_c) T(c)/p̄ (lo que se recupera con ρ = 1), θ_c(ρ) = θ_
 - **Con fracciones distintas** (ρ_c, ρ_c′): el orden se invierte en el semiplano ρ_c a_c − ρ_c′ a_c′ > Δ_0 del cuadrado [0,1]².
 - Como ρ y λ solo entran como producto, el punto de ruptura en κ = ρλ es κ* = ρ* λ. Con λ identificado por el prefijo,
   ρ* depende solo de ρ; sin él, hay que barrer λ.
+
+## 6. Resultados (exactos; `simulacion/resultados/lambda_resumen.json`)
+
+**Juguete, canal B (P07, cuenta a mano confirmada).** λ verdadero = 2,135; ingenuo = 1; ajustado por prefijo = 1,005.
+El prefijo recupera el 0,5 % de λ − 1. Componente de prefijo 0,0011 frente a componente de elección 0,2294: casi toda
+la selección ocurre en la elección de B desde `START`.
+
+**Juguete, canal A.** λ verdadero = 0,461 (los redirigidos desde A son sobre todo de intención baja). A solo se alcanza
+desde `START`, así que el prefijo no lleva información y λ_prefijo = 1 exactamente. Con λ = 1, θ_A(1) sale −0,199, un
+valor imposible: suponer λ = 1 puede violar las cotas.
+
+**Rejilla prospeccion_peaje, canal B (P08, predicción empírica, acertada).** Fracción recuperada: mediana 0,098;
+mediana 0,170 con peaje 0,2, 0,377 con peaje 0,5 y 0,000 con peaje 0,8 (rango −0,117 a 0,024); máximo 0,644.
+λ_prefijo está más cerca de λ que el ingenuo en 108/135 escenarios.
+
+**Punto de ruptura en el juguete (τ = 0,1).** Con λ verdadero, B baja de 0,1 a partir de ρ* = 0,956; con λ = 1 o con
+λ_prefijo, ρ* ≈ 2,0 > 1: nunca. El ranking B > A es robusto en toda la banda con cualquiera de los tres λ (con el
+verdadero, ρ* = 1,05 > 1).
+
+**Lectura.** El ajuste por prefijo recupera la selección que ya ha ocurrido antes de c. En un canal peaje la selección
+es la propia elección del canal (buscar la marca **es** la señal de intención), y eso es exactamente lo que (I) excluye.
+Recupera una parte apreciable solo cuando la selección ocurre en elecciones posteriores a otros contactos (peaje 0,5).

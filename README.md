@@ -23,6 +23,9 @@ not that anything empirical was predicted):
 - P04: an order-n chain removes the heterogeneity bias when at most n − 1 transient visits follow the channel
   (Theorem 4, `teoria/orden_superior.md`). Passed.
 
+- P07: hand-computed check that adjusting λ (the conversion of redirected customers relative to the destination
+  average) for the journey prefix recovers 0.5 % of λ − 1 in the toy example (`teoria/identificacion_lambda.md`). Passed.
+
 **Empirical predictions** (not implied by a theorem):
 
 - P02: in the prospecting/toll family, heterogeneity inflates prospecting (135/135 scenarios) but rerouting inflates the
@@ -31,6 +34,8 @@ not that anything empirical was predicted):
   (median residual 0.272 and 0.078 of the first-order bias). **Failed.**
 - P06: in dense random graphs, the "heterogeneity inflates prospecting" sign holds in 70.4 % of draws (threshold 70 %)
   and "more than the toll channel" in 68.0 % (threshold 75 %). **Failed**; it is a tendency that grows with how different the types are.
+- P08: in the prospecting/toll family, prefix adjustment recovers a median 9.8 % of λ − 1 for the toll channel
+  (0 % when the toll share is 0.8, at most 64.4 %). Passed, with part (c) exactly at its threshold (108/135).
 
 ## Reproduce
 
@@ -39,6 +44,7 @@ pip install -r requirements.txt
 python exploracion/juguete.py
 python -m simulacion.barrido_fase1a
 python -m simulacion.barrido_orden
+python -m simulacion.barrido_lambda
 pytest
 ```
 
@@ -63,6 +69,9 @@ cumplan muestra que demostración y código coinciden, no que se haya acertado n
 - P04: una cadena de orden n elimina el sesgo de heterogeneidad si después del canal hay como mucho n − 1 visitas
   transitorias (Teorema 4, `teoria/orden_superior.md`). Se cumple.
 
+- P07: comprobación de una cuenta a mano: ajustar λ (conversión de los redirigidos respecto a la media del destino) por
+  el prefijo del recorrido recupera el 0,5 % de λ − 1 en el juguete (`teoria/identificacion_lambda.md`). Se cumple.
+
 **Predicciones empíricas** (no se siguen de un teorema):
 
 - P02: en la familia prospección/peaje, la heterogeneidad infla la prospección (135/135 escenarios), pero la redirección
@@ -71,5 +80,7 @@ cumplan muestra que demostración y código coinciden, no que se haya acertado n
   (residuo mediano de 0,272 y 0,078 del sesgo de primer orden). **Fallo.**
 - P06: en grafos densos, "la heterogeneidad infla la prospección" se cumple en el 70,4 % de los sorteos (umbral 70 %) y
   "más que el peaje" en el 68,0 % (umbral 75 %). **Fallo**; es una tendencia que crece con lo distintos que son los tipos.
+- P08: en la familia prospección/peaje, el ajuste por prefijo recupera una mediana del 9,8 % de λ − 1 en el canal peaje
+  (0 % con peaje 0,8; como mucho 64,4 %). Se cumple, con la parte (c) justo en el umbral (108/135).
 
 Autor: Pablo Antonio García Pastor.
