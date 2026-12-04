@@ -1,0 +1,64 @@
+"""Ejecuta las consultas de ilustracion/consultas_ga.sql con el CLI bq.
+
+  python ilustracion/ga_consultas.py dry       -> dry run de cada consulta; anota bytes en ilustracion/costes_ga.json
+  python ilustracion/ga_consultas.py ejecutar  -> ejecuta con tope de facturación y guarda los CSV en datos/
+
+No ejecuta nada si algún dry run supera LIMITE_BYTES.
+"""
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]
+SQL = RAIZ / "ilustracion" / "consultas_ga.sql"
+COSTES = RAIZ / "ilustracion" / "costes_ga.json"
+DATOS = RAIZ / "datos"
+LIMITE_BYTES = 10 * 2**30  # 10 GiB, muy por debajo del nivel gratuito (1 TiB al mes)
+
+
+def consultas() -> dict[str, str]:
+    bloques = re.split(r"^-- @@ (\w+)\s*$", SQL.read_text(encoding="utf-8"), flags=re.M)
+    return {bloques[i]: bloques[i + 1].strip() for i in range(1, len(bloques), 2)}
+
+
+def bq(*args: str) -> str:
+    exe = shutil.which("bq")
+    if exe is None:
+        sys.exit("No se encuentra el CLI bq: instala Google Cloud SDK y autentícate.")
+    r = subprocess.run([exe, *args], capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.exit(r.stderr or r.stdout)
+    return r.stdout
+
+
+def dry() -> dict:
+    costes = {"fecha": date.today().isoformat(), "limite_bytes": LIMITE_BYTES, "consultas": {}}
+    for nombre, sql in consultas().items():
+        salida = bq("query", "--dry_run", "--use_legacy_sql=false", sql)
+        n = int(re.search(r"process (\d+) bytes", salida).group(1))
+        costes["consultas"][nombre] = {"bytes": n, "GiB": round(n / 2**30, 4)}
+        print(f"{nombre}: {n / 2**30:.4f} GiB")
+    COSTES.write_text(json.dumps(costes, indent=1), encoding="utf-8")
+    return costes
+
+
+def ejecutar() -> None:
+    costes = dry()
+    if any(c["bytes"] > LIMITE_BYTES for c in costes["consultas"].values()):
+        sys.exit("Alguna consulta supera el límite: no se ejecuta nada.")
+    DATOS.mkdir(exist_ok=True)
+    for nombre, sql in consultas().items():
+        salida = bq("query", "--use_legacy_sql=false", "--format=csv", "--max_rows=100000000",
+                    f"--maximum_bytes_billed={LIMITE_BYTES}", sql)
+        (DATOS / f"ga_{nombre}.csv").write_text(salida, encoding="utf-8")
+        print(f"datos/ga_{nombre}.csv: {salida.count(chr(10)) - 1} filas")
+
+
+if __name__ == "__main__":
+    {"dry": dry, "ejecutar": ejecutar}[sys.argv[1]]()
