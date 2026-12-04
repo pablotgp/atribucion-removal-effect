@@ -113,7 +113,7 @@ def a_json(x):
         return {str(k): a_json(v) for k, v in x.items()}
     if isinstance(x, (list, tuple)):
         return [a_json(v) for v in x]
-    if isinstance(x, (np.floating, np.integer)):
+    if isinstance(x, (np.floating, np.integer, np.bool_)):
         return x.item()
     return x
 

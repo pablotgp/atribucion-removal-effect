@@ -6,7 +6,7 @@
   "prediccion": "Con ciclos el orden superior reduce el sesgo pero no lo elimina. Sea r_n = |H_n| / |H_1| en los casos con |H_1| >= 1e-3: mediana de r_2 en [0,3; 0,8], mediana de r_3 en [0,1; 0,55], y |H_3| <= |H_2| <= |H_1| en al menos el 85 % de esos casos. En particular, el orden 3 NO elimina casi todo el sesgo (definido como mediana de r_3 < 0,1).",
   "criterio_de_acierto": "Acierto si se cumplen las cuatro partes. Si la mediana de r_3 sale < 0,1, la conclusión cambia (el orden 3 sí elimina casi todo) y se reporta como fallo.",
   "razonamiento": "El residuo de orden n solo viene de visitas posteriores a c con al menos n pasos de retraso. En estas familias, desde un canal se pasa a otro canal con probabilidad media 3/5 (Dirichlet(1) sobre 3 canales, CONV y NULL), así que la fracción de esas visitas decae aproximadamente como 0,6^(n-1): unos 0,6 con orden 2 y 0,36 con orden 3. Es una heurística: el sesgo no es lineal en la contaminación y las ventanas más largas separan mejor los tipos, por eso los intervalos son anchos.",
-  "resultado": null,
-  "acierto": null,
-  "fichero_resultados": null
+  "resultado": "Fallo en las cuatro partes, en la dirección de que el orden superior elimina MÁS sesgo del previsto. En 1115 de 1200 casos con |H_1| >= 1e-3: mediana de r_2 = 0,272 (cuartiles 0,122-0,505), mediana de r_3 = 0,078 (cuartiles 0,035-0,148), monotonía en el 78,5 %. Con la definición registrada, el orden 3 sí elimina casi todo el sesgo en la mediana. La heurística 0,6^(n-1) sobrestimó el residuo. Los casos no monótonos tienen |H_1| pequeño (mediana 0,0062) y suelen cambiar de signo.",
+  "acierto": false,
+  "fichero_resultados": "simulacion/resultados/orden_resumen.json; detalle en orden_P04.json, orden_P05.json y roles_P06.json"
 }

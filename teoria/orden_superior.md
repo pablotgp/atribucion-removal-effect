@@ -71,6 +71,14 @@ Su número esperado decae geométricamente con n, así que **esperamos** que el 
 he demostrado (habría que acotar cómo la contaminación de cada ventana afecta a p). Cuánto queda con n = 2 y 3 es una
 pregunta empírica: predicción P05.
 
+**Resultado de P05** (`simulacion/resultados/orden_resumen.json`; la predicción falló). En grafos densos aleatorios con
+4 canales, K = 2 y 3, en 1115 casos con |H_1| >= 1e-3, la mediana de |H_n|/|H_1| es 0,272 con orden 2 y 0,078 con orden 3.
+Es decir, en la mediana el orden 2 quita casi tres cuartas partes del sesgo y el orden 3 más del 90 %. Yo esperaba unos
+0,6 y 0,36. Advertencias: en estas familias los recorridos son cortos (de un canal se sigue a otro con probabilidad
+media 3/5) y |H_1| es pequeño (mediana 0,012, frente a 0,126 del canal A en el juguete); con recorridos más largos el
+residuo debería ser mayor. En el 21,5 % de los casos el sesgo no baja de forma monótona con el orden; suelen ser casos con
+|H_1| pequeño y cambio de signo.
+
 ## 4. Qué cambia para el proyecto
 
 1. Con datos infinitos, el sesgo de heterogeneidad respecto a θ_c(0) se puede eliminar: basta con un orden suficiente

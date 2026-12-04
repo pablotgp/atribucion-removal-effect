@@ -7,7 +7,7 @@
   "definiciones": "Intención alta = el tipo con mayor p(P_k). Composición de un canal c: pi_alta(c) = w_alta v_alta(c) / sum_k w_k v_k(c). Prospección = canal con menor pi_alta (visitantes sobre todo de intención baja). Peaje = canal con mayor pi_alta. Se calculan con los primitivos (simulacion/escenarios.py::roles_prospeccion_peaje), sin mirar ningún sesgo. En la familia prospeccion_peaje esta definición asigna A y B (comprobado en un escenario en tests/test_escenarios.py).",
   "criterio_de_acierto": "Acierto si (i) >= 70 % y (ii) >= 75 %. Se reporta además por terciles de |p_alta - p_baja| (descriptivo, no forma parte del criterio).",
   "razonamiento": "Por el Teorema 2, el término de un estado j es positivo cuando el tipo que mejor convierte en j está sobrerrepresentado entre quienes llegan sin pasar por c. Si c tiene visitantes sobre todo de intención baja, quienes llegan a j después de c también lo son, y la intención alta suele convertir mejor. En grafos aleatorios la intención alta no convierte mejor en todos los estados y los tipos pueden parecerse mucho, así que se espera ruido: de ahí umbrales del 70-75 % y no del 100 %.",
-  "resultado": null,
-  "acierto": null,
-  "fichero_resultados": null
+  "resultado": "(i) se cumple en el 70,4 % de los 500 sorteos (umbral 70 %: pasa por muy poco); (ii) en el 68,0 % (umbral 75 %: falla). Por terciles de |p_alta - p_baja|, (ii) pasa de 51,5 % (tipos parecidos) a 71,7 % y 80,8 % (tipos distintos). Conclusión: el signo de P02(i) se mantiene como tendencia, no como regla, y depende de cuánto difieren los tipos.",
+  "acierto": false,
+  "fichero_resultados": "simulacion/resultados/orden_resumen.json; detalle en orden_P04.json, orden_P05.json y roles_P06.json"
 }

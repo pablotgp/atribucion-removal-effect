@@ -6,7 +6,7 @@
   "prediccion": "Teorema 4 y Lema 1 levantado: (a) p(P̄^(n)) = p̄ para n = 1, 2, 3; (b) canal A con retorno = 0: sesgo 0 con orden 2 y 3; (c) canal A con retorno > 0: sesgo 0 con orden 3; (d) canal A con retorno > 0: sesgo distinto de 0 (> 1e-8 en valor absoluto) con orden 2; (e) canal B: sesgo 0 con orden 2 y 3; (f) aleatorio_terminales, canal 1: sesgo 0 con orden 2 y 3; (g) aleatorio_terminales, canales terminales: sesgo 0 en todos los órdenes.",
   "criterio_de_acierto": "Todas las partes en el 100 % de los casos, tolerancia 1e-10 en las igualdades.",
   "razonamiento": "Teorema 4 de teoria/orden_superior.md: el orden n elimina el sesgo si después de c hay como mucho n - 1 visitas transitorias. (d) es la única parte que no sale de un teorema: la ventana (B, D) mezcla visitas previas a A (START -> B -> D) y posteriores (A -> B -> D) con distinta composición, así que se espera un residuo distinto de 0.",
-  "resultado": null,
-  "acierto": null,
-  "fichero_resultados": null
+  "resultado": "Las partes (a)-(g) se cumplen en el 100 % de los casos (270 filas de prospeccion_peaje y 1200 de aleatorio_terminales).",
+  "acierto": true,
+  "fichero_resultados": "simulacion/resultados/orden_resumen.json; detalle en orden_P04.json, orden_P05.json y roles_P06.json"
 }

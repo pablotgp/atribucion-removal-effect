@@ -1,0 +1,72 @@
+{
+ "fecha": "2026-12-04",
+ "semillas": {
+  "P04": 20261205,
+  "P05": 20261206,
+  "P06": 20261207
+ },
+ "tolerancia": 1e-10,
+ "umbral_H1": 0.001,
+ "P04": {
+  "partes": {
+   "a_conversion_exacta": true,
+   "b_A_sin_retorno_cero_desde_orden_2": true,
+   "c_A_con_retorno_cero_en_orden_3": true,
+   "d_A_con_retorno_residuo_en_orden_2": true,
+   "e_B_cero_desde_orden_2": true,
+   "f_terminales_canal1_cero_desde_orden_2": true,
+   "g_terminales_otros_cero_siempre": true
+  },
+  "acierto": true
+ },
+ "P05": {
+  "n_filas": 1200,
+  "n_con_H1_>=_umbral": 1115,
+  "mediana_r2": 0.27184782390436885,
+  "mediana_r3": 0.07774090516548386,
+  "cuartiles_r2": [
+   0.12177626094036093,
+   0.27184782390436885,
+   0.505495863883547
+  ],
+  "cuartiles_r3": [
+   0.03497085862756874,
+   0.07774090516548386,
+   0.14775408265915013
+  ],
+  "proporcion_monotona": 0.7847533632286996,
+  "partes": {
+   "mediana_r2_en_[0,3;0,8]": false,
+   "mediana_r3_en_[0,1;0,55]": false,
+   "monotonia_>=_85%": false,
+   "orden3_no_elimina_casi_todo_(mediana_r3_>=_0,1)": false
+  },
+  "acierto": false
+ },
+ "P06": {
+  "proporcion_i": 0.704,
+  "proporcion_ii": 0.68,
+  "por_tercil_de_diferencia_de_conversion": {
+   "baja": {
+    "n": 167,
+    "i": 0.6646706586826348,
+    "ii": 0.5149700598802395
+   },
+   "media": {
+    "n": 166,
+    "i": 0.7108433734939759,
+    "ii": 0.7168674698795181
+   },
+   "alta": {
+    "n": 167,
+    "i": 0.7365269461077845,
+    "ii": 0.8083832335329342
+   }
+  },
+  "partes": {
+   "i_>=_70%": true,
+   "ii_>=_75%": false
+  },
+  "acierto": false
+ }
+}

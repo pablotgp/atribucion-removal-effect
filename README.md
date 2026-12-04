@@ -1,6 +1,6 @@
 # When is the removal effect causal?
 
-**Estado: en desarrollo (fase 1).**
+**Status: in development (phase 1).**
 
 Markov-chain attribution credits each channel with its *removal effect*: the drop in conversion probability when the
 channel is removed from the chain. It is routinely read as "what we would lose without the channel", which is a causal
@@ -9,6 +9,39 @@ claim. This project asks when that reading holds, decomposes the error into a **
 
 All data are synthetic or public. No proprietary data are used.
 
+## Results so far
+
+All figures come from `simulacion/resultados/*.json`; each prediction in `predicciones/` was committed before running.
+Two kinds of results are kept apart:
+
+**Numerical checks of theorems** (derived first, then verified to 1e-10; passing them shows the proofs and the code agree,
+not that anything empirical was predicted):
+
+- P01: flow lemma, θ_c(0) = per-type removal effect, Theorem 1 (heterogeneity bias as the difference of two aggregated
+  chains), closed-form bias for K = 2 (`teoria/heterogeneidad.md`). Passed.
+- P03: closed-form rerouting bias with a terminal redirection target (Lemma 3). Passed.
+- P04: an order-n chain removes the heterogeneity bias when at most n − 1 transient visits follow the channel
+  (Theorem 4, `teoria/orden_superior.md`). Passed.
+
+**Empirical predictions** (not implied by a theorem):
+
+- P02: in the prospecting/toll family, heterogeneity inflates prospecting (135/135 scenarios) but rerouting inflates the
+  toll channel only in 234/270 cases. **Failed**; the failures were anticipated by P03 before running.
+- P05: in dense random graphs with cycles, order 2 and 3 chains remove **more** heterogeneity bias than predicted
+  (median residual 0.272 and 0.078 of the first-order bias). **Failed.**
+- P06: in dense random graphs, the "heterogeneity inflates prospecting" sign holds in 70.4 % of draws (threshold 70 %)
+  and "more than the toll channel" in 68.0 % (threshold 75 %). **Failed**; it is a tendency that grows with how different the types are.
+
+## Reproduce
+
+```bash
+pip install -r requirements.txt
+python exploracion/juguete.py
+python -m simulacion.barrido_fase1a
+python -m simulacion.barrido_orden
+pytest
+```
+
 ---
 
 La atribución con cadenas de Markov reparte el mérito según el *removal effect*: cuánto cae la probabilidad de conversión
@@ -16,12 +49,27 @@ si se quita un canal. Se suele leer como "lo que perderíamos sin el canal", que
 estudia cuándo es cierta, separa el error en **sesgo de heterogeneidad** y **sesgo de redirección**, y propone una
 **banda de sensibilidad** en función de qué parte de los clientes se redirige a otro canal.
 
-## Reproducir
+## Resultados hasta ahora
 
-```bash
-pip install -r requirements.txt
-python exploracion/juguete.py
-pytest
-```
+Todas las cifras salen de `simulacion/resultados/*.json`; cada predicción de `predicciones/` se registró con commit antes de ejecutar.
+Se separan dos tipos de resultado:
+
+**Comprobaciones numéricas de teoremas** (primero la demostración, después la comprobación con tolerancia 1e-10; que se
+cumplan muestra que demostración y código coinciden, no que se haya acertado nada empírico):
+
+- P01: lema de flujos, θ_c(0) = removal effect tipo a tipo, Teorema 1 (el sesgo de heterogeneidad como diferencia de dos
+  cadenas agregadas), fórmula cerrada con K = 2 (`teoria/heterogeneidad.md`). Se cumple.
+- P03: fórmula cerrada del sesgo de redirección con destino terminal (Lema 3). Se cumple.
+- P04: una cadena de orden n elimina el sesgo de heterogeneidad si después del canal hay como mucho n − 1 visitas
+  transitorias (Teorema 4, `teoria/orden_superior.md`). Se cumple.
+
+**Predicciones empíricas** (no se siguen de un teorema):
+
+- P02: en la familia prospección/peaje, la heterogeneidad infla la prospección (135/135 escenarios), pero la redirección
+  infla más el peaje solo en 234/270 casos. **Fallo**; los fallos los anticipó P03 antes de ejecutar.
+- P05: en grafos densos con ciclos, las cadenas de orden 2 y 3 eliminan **más** sesgo de heterogeneidad del previsto
+  (residuo mediano de 0,272 y 0,078 del sesgo de primer orden). **Fallo.**
+- P06: en grafos densos, "la heterogeneidad infla la prospección" se cumple en el 70,4 % de los sorteos (umbral 70 %) y
+  "más que el peaje" en el 68,0 % (umbral 75 %). **Fallo**; es una tendencia que crece con lo distintos que son los tipos.
 
 Autor: Pablo Antonio García Pastor.
