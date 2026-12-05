@@ -30,6 +30,16 @@ def g_bar(recorridos, destino):
     return sum(k * r.count(destino) for r, y, k in recorridos if y) / entradas
 
 
+def colapsar(recorrido):
+    """Sesiones consecutivas del mismo canal cuentan como una sola entrada: (A, A, B, A) -> (A, B, A)."""
+    return tuple(ch for i, ch in enumerate(recorrido) if i == 0 or ch != recorrido[i - 1])
+
+
+def g_bar_colapsado(recorridos, destino):
+    """Como g_bar, pero con las rachas de sesiones seguidas en el destino contadas como una sola entrada."""
+    return g_bar([(colapsar(r), y, k) for r, y, k in recorridos], destino)
+
+
 def cadena_orden_n(recorridos, n: int):
     """EMV de orden n: ventanas de los n últimos estados (empezando por START). Devuelve (ventanas, P)."""
     ventanas, pos = [(START,)], {(START,): 0}

@@ -35,7 +35,13 @@ Con N recorridos y C(c) = número de recorridos que **convierten y pasan por c**
 - p̄ = recorridos que convierten / N.
 - **θ_c(0) = C(c) / recorridos que convierten** (Teorema 3: fracción de conversiones que pasan por c).
 - T(c) = recorridos que pasan por c / N.
-- ḡ(r) = de todas las entradas observadas en r, la fracción tras la que el recorrido acaba convirtiendo.
+- ḡ(r) = de todas las entradas observadas en r, la fracción tras la que el recorrido acaba convirtiendo. Hay dos
+  definiciones de "entrada", y se dan las dos (añadido el 2026-12-05, tras la revisión independiente):
+  - **por sesión** (campos sin sufijo, p. ej. `g_bar_destino`, `rho_lambda1`): cada sesión en r cuenta como una entrada,
+    también las que siguen a otra sesión en r;
+  - **colapsada** (sufijo `_colapsado`, p. ej. `g_bar_destino_colapsado`, `rho_lambda1_colapsado`): las sesiones seguidas en
+    el mismo canal cuentan como una sola entrada.
+  Solo cambia ḡ(r); θ_c(0), T(c) y p̄ no dependen de cómo se cuenten las entradas.
 - **RE_null de orden 1, 2 y 3:** cadena de orden n estimada por máxima verosimilitud con todos los recorridos, quitando
   toda ventana que termina en c (`simulacion/estimacion.py`).
 - **Destino de la redirección r:** `Direct` para todo canal distinto de Direct; para Direct, `Organic Search`. El Lema 3′
@@ -82,13 +88,17 @@ El sesgo de primer orden solo invierte un par: con orden 1, Social (1,4 %) queda
 θ_c(0) (1,2 % frente a 1,9 %). Con orden 2 y 3 el orden ya coincide.
 
 **Fragilidad:** con λ = 1 hay 3 pares frágiles de 15, todos con Organic Search como líder. El más frágil es Organic Search > Direct:
-ρ* = 0,187 (λ = 1) y 0,093 (λ = 2). Los recorridos que pasan por Organic Search convierten un
-1,07 %, frente al 2,71 % de las entradas en Direct,
-así que λ = 1 puede ser generoso para este canal.
+ρ* = 0,187 (λ = 1) y 0,093 (λ = 2) por sesión; 0,255 y 0,128 con la definición colapsada (`rho_lambda1_colapsado`,
+`rho_lambda2_colapsado`), en la que ḡ(Direct) baja de 0,0271 a 0,0195. Con la definición colapsada los pares frágiles con
+λ = 1 son 2 en vez de 3: Organic Search > Direct (0,255) y Organic Search > Paid Search (0,491).
+
+Los recorridos que pasan por Organic Search convierten un 1,07 %, frente al 2,71 % de las entradas en Direct (por sesión).
+Las dos tasas no tienen la misma base: la primera es por recorrido que toca el canal y la segunda por entrada en el
+destino. Aun así, sugieren que λ = 1 puede ser generoso para este canal.
 
 **Qué supone ρ\* en el código.** ρ se aplica a los dos canales del par, con el mismo valor, en dos escenarios separados.
 Sin Organic Search, una fracción ρ de su tráfico va a Direct. Sin Direct, la misma fracción ρ va a Organic Search. ρ\* es
-el valor en que las dos pérdidas se igualan (0,1908 cada una con ρ = 0,187 y λ = 1).
+el valor en que las dos pérdidas se igualan (0,1908 cada una con ρ = 0,187 y λ = 1, por sesión; campo `perdida_en_rho_lambda1`).
 
 **Corrección (2026-12-05).** Una versión anterior daba ρ\* = 0,474 con un "λ conservador" de 0,394: aplicaba el λ propio
 de Organic Search también a Direct, lo que es incoherente. Si cada canal usa su λ propio (sus redirigidos convierten

@@ -38,3 +38,12 @@ def test_re_null_orden_1_a_mano():
     Social -> Direct 1/11, NULL 10/11. Sin Organic: p = (11/20)(1/11)(1/2) + (4/20)(1/2) = 0,025 + 0,1 = 0,125.
     p = 0,3, así que RE = 1 - 0,125/0,3 = 7/12."""
     assert est.re_null_orden_n(REC, 1)["re"]["Organic Search"] == pytest.approx(7 / 12, abs=1e-12)
+
+
+def test_g_bar_colapsado_a_mano():
+    """(Direct, Direct, Organic) convierte, 2 visitantes; (Direct,) no convierte, 2 visitantes.
+    Por sesión: entradas en Direct = 2·2 + 2 = 6, convierten 4 -> 2/3. Colapsado: 2 + 2 = 4, convierten 2 -> 1/2."""
+    rec = [(("Direct", "Direct", "Organic Search"), True, 2), (("Direct",), False, 2)]
+    assert est.g_bar(rec, "Direct") == pytest.approx(2 / 3)
+    assert est.g_bar_colapsado(rec, "Direct") == pytest.approx(1 / 2)
+    assert est.colapsar(("A", "A", "B", "A")) == ("A", "B", "A")

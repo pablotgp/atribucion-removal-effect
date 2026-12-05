@@ -149,6 +149,19 @@ def main():
             p["perdida_en_rho_lambda1"] = r["theta0"][p["lider"]] - p["rho_lambda1"] * ki["a_lambda1"]
         p["rho_lambda_propios"] = rho_ruptura_ranking(r["theta0"][p["lider"]], ki["a_lambda_propio"],
                                                       r["theta0"][p["segundo"]], kj["a_lambda_propio"])
+    # Variante de definición: sesiones consecutivas del mismo canal = una sola entrada en el destino. Solo cambia ḡ(r)
+    # (θ_c(0), T(c) y p̄ no dependen de cómo se cuentan las entradas). Se guarda junto a la definición por sesión.
+    recorridos_leidos = leer(ruta)
+    for c in r["canales_incluidos"]:
+        k = r["ruptura"]["canales"][c]
+        k["g_bar_destino_colapsado"] = est.g_bar_colapsado(recorridos_leidos, k["destino"])
+        for l in (1, 2):
+            k[f"a_lambda{l}_colapsado"] = l * k["g_bar_destino_colapsado"] * r["T"][c] / r["p_bar"]
+    for p in r["ruptura"]["pares"]:
+        ki, kj = r["ruptura"]["canales"][p["lider"]], r["ruptura"]["canales"][p["segundo"]]
+        for l in (1, 2):
+            p[f"rho_lambda{l}_colapsado"] = rho_ruptura_ranking(r["theta0"][p["lider"]], ki[f"a_lambda{l}_colapsado"],
+                                                                r["theta0"][p["segundo"]], kj[f"a_lambda{l}_colapsado"])
     salida = Path(sys.argv[2]) if len(sys.argv) > 2 else RAIZ / "ilustracion" / "resultados_ga.json"
     salida.write_text(json.dumps(a_json(r), indent=1, ensure_ascii=False), encoding="utf-8")
     figura(r, salida.with_name("figura_ranking_rho.png"))
