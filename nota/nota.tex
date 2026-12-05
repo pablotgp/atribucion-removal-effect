@@ -44,7 +44,7 @@
 formaliza esa lectura como una intervención con dos parámetros que los recorridos no identifican del todo: la fracción
 $\rho$ de clientes que llegaría por otro canal y su conversión relativa $\lambda$ en ese destino. Sin redirección, la
 verdad es un recuento (la fracción de conversiones que pasan por el canal), algo que la literatura ya apunta; el
-removal effect de primer orden lo estima con un sesgo que desaparece al subir el orden de la cadena. Con redirección,
+removal effect de primer orden lo estima con un sesgo que se reduce al subir el orden y, bajo una condición, desaparece. Con redirección,
 el efecto depende linealmente de $\rho\lambda$, y en un canal «peaje» como la búsqueda de marca el ajuste por el prefijo
 del recorrido no recupera $\lambda$. Damos el punto de ruptura $\rho^*$ a partir del cual se invierte el orden entre dos
 canales y lo ilustramos con la muestra pública de Google Analytics, sin presentarlo como validación.
@@ -69,7 +69,10 @@ prospección~(A), búsqueda de marca~(B) y directo~(D). La búsqueda de marca no
 esos clientes convierten igual entrando por el directo. Aun así, su removal effect es 0,793 % fuente: tests/test_cadena.py::test_reproduce_tabla_claude_md (salida de exploracion/juguete.py)
 y su efecto causal si todos sus usuarios se fueran al directo es 0,068. % fuente: simulacion/resultados/lambda_juguete.json :: n3.B.theta_1_verdadero
 Las dos variantes del removal effect, 0,793 y 0,634, % fuente: tests/test_cadena.py::test_reproduce_tabla_claude_md (RE_null y RE_renorm de B)
-ni siquiera acotan la verdad.
+ni siquiera acotan la verdad. El caso no es solo teórico. En un experimento de campo, cuando eBay dejó de pujar por las
+búsquedas con su marca en Yahoo!\ y MSN, ese tráfico llegó casi por completo a través de los resultados orgánicos y no se
+apreció un efecto a corto plazo sobre las ventas \cite{blake}. % fuente: resumen y documento de trabajo NBER w20171 de Blake, Nosko y Tadelis; no leído entero en este proyecto
+En nuestros términos, es un canal peaje con $\rho$ cercano a 1.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Marco: el removal effect como intervención}
@@ -195,17 +198,18 @@ y como mucho el 64,4\,\%, cuando la selección ocurre después de otro contacto.
 
 \paragraph{Predicciones.} Distinguimos entre comprobaciones numéricas de teoremas o cuentas a mano y predicciones empíricas.
 \begin{itemize}\setlength{\itemsep}{0.15em}
-\item \emph{Comprobaciones} (P01, P03, P04, P07): los resultados anteriores se cumplen con tolerancia $10^{-10}$ en 600 grafos aleatorios
+\item \emph{Comprobaciones} (P01, P03, P04, P07): los resultados anteriores se cumplen con tolerancia $10^{-10}$ en 600 grafos aleatorios (P01, P03)
 % fuente: simulacion/resultados/fase1a_aleatorios.json :: filas (600 grafos: 150 densos K=2, 150 densos K=3, 300 con canales terminales; 1800 filas grafo-canal)
-(la mayoría con ciclos), en la rejilla y en el juguete. Solo muestran que la derivación y el código coinciden. % fuentes: fase1a_resumen.json :: P01, P03; orden_resumen.json :: P04; lambda_resumen.json :: P07
-\item \emph{P02, fallida.} Predije que la heterogeneidad infla sobre todo la prospección y la redirección, sobre todo el peaje.
+y en otros 300 con canales terminales (P04), % fuente: simulacion/resultados/orden_P04.json :: filas de la familia "terminales" (300 sorteos, 1200 filas grafo-canal)
+además de en la rejilla y en el juguete. Solo muestran que la derivación y el código coinciden. % fuentes: fase1a_resumen.json :: P01, P03; orden_resumen.json :: P04; lambda_resumen.json :: P07
+\item \emph{P02, fallida.} Predijimos que la heterogeneidad infla sobre todo la prospección y la redirección, sobre todo el peaje.
 Lo primero se cumple en 135/135 escenarios; lo segundo solo en 234/270, % fuente: fase1a_resumen.json :: P02.parte_i, P02.parte_ii
 y la fórmula del Resultado~\ref{r:lema3} había anticipado los 36 fallos antes de ejecutar (P03). % fuente: fase1a_resumen.json :: P02.fallos_ii (36 elementos), P03.acierto
-\item \emph{P05, fallida.} En grafos densos con ciclos predije que el orden 3 dejaría un residuo mediano de entre 0,1 y 0,55 del sesgo de primer orden.
+\item \emph{P05, fallida.} En grafos densos con ciclos predijimos que el orden 3 dejaría un residuo mediano de entre 0,1 y 0,55 del sesgo de primer orden.
 Dejó 0,078 (0,272 con orden 2): el orden superior elimina \emph{más} de lo previsto. % fuente: simulacion/resultados/orden_resumen.json :: P05.mediana_r3, P05.mediana_r2
 \item \emph{P06, fallida.} En grafos aleatorios, «la heterogeneidad infla la prospección» se cumple en el 70,4\,\% de los sorteos
 y «más que el peaje», en el 68,0\,\% (el umbral registrado era el 75\,\%): es una tendencia, no una regla. % fuente: orden_resumen.json :: P06.proporcion_i, P06.proporcion_ii
-\item \emph{P08}, acertada, con una de sus partes justo en el umbral (108/135). % fuente: predicciones/prediccion_08_lambda_prefijo_rejilla.json :: resultado
+\item \emph{P08, acertada,} con una de sus partes justo en el umbral (108/135). % fuente: predicciones/prediccion_08_lambda_prefijo_rejilla.json :: resultado
 \end{itemize}
 
 % ---------------------------------------------------------------------------------------------------------------
@@ -235,8 +239,11 @@ aunque las dos tasas no tienen la misma base. Con el $\lambda$ propio de cada ca
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{figura_ranking_rho.png}
-\caption{Google Merchandise Store. Izquierda: fracción de compras cuyo recorrido pasa por cada canal ($\rho=0$). Derecha: menor
-$\rho^*$ a partir del cual un canal peor situado adelanta a cada uno, con $\lambda=1$ y $\lambda=2$ (definición por sesión).
+\caption{Google Merchandise Store. Izquierda: fracción de compras cuyo recorrido pasa por cada canal ($\rho=0$). Derecha: cada
+punto es el menor $\rho^*$ a partir del cual algún canal situado por debajo en el ranking supera al canal de esa fila, con
+$\lambda=1$ y $\lambda=2$ (definición por sesión). No siempre es el siguiente: a Organic Search lo supera primero Direct,
+pero a Referral y a Direct los supera primero Display. La línea discontinua marca $\rho=0{,}5$; a su izquierda el orden es frágil.
+% fuente del pie: resultados_ga.json :: ruptura.pares (mínimo de rho_lambda1 por líder: Organic Search -> Direct 0,187; Direct -> Display 1,152; Referral -> Display 2,562)
 Fuente: \texttt{ilustracion/resultados\_ga.json}.}\label{f:ga}
 \end{figure}
 
@@ -264,6 +271,8 @@ Es una contribución metodológica modesta, con demostraciones elementales.
 \bibitem{anderl} E.~Anderl, I.~Becker, F.~von Wangenheim y J.~H.~Schumann (2016). Mapping the customer journey: lessons learned from
 graph-based online attribution modeling. \emph{International Journal of Research in Marketing}, 33(3), 457--474. Leído en su versión de
 trabajo, capítulo~3 de la tesis de E.~Anderl (Universidad de Passau, 2014).
+\bibitem{blake} T.~Blake, C.~Nosko y S.~Tadelis (2015). Consumer heterogeneity and paid search effectiveness: a large-scale field
+experiment. \emph{Econometrica}, 83(1), 155--174.
 \bibitem{archak} N.~Archak, V.~S.~Mirrokni y S.~Muthukrishnan (2010). Mining advertiser-specific user behavior using adfactors. \emph{WWW 2010}.
 \bibitem{zhao} K.~Zhao, S.~H.~Mahboobi y S.~R.~Bagheri (2018). Shapley value methods for attribution modeling in online advertising. arXiv:1804.05327.
 \bibitem{tao} J.~Tao, Q.~Chen, J.~W.~Snyder, A.~S.~Kumar, A.~Meisami y L.~Xue (2025). A graphical point process framework for understanding

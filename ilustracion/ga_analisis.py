@@ -110,11 +110,12 @@ def figura(r, ruta: Path) -> None:
     ultimo = ch[0]
     e2.text(.02, 0, "último: no puede perder puesto", va="center", fontsize=8, color=tinta2)
     e2.axvline(FRAGIL, color="#a3a29d", lw=.8, ls="--")
-    e2.text(FRAGIL - .01, len(ch) - .45, "frágil", ha="right", fontsize=8, color=tinta2)
+    # Etiqueta a la altura de la fila superior, separada del título del panel (allí no hay puntos cerca de ρ = 0,5)
+    e2.text(FRAGIL - .015, len(ch) - 1, "← frágil", ha="right", va="center", fontsize=8, color=tinta2)
     e2.set_xlim(0, tope + .15)
     e2.set_xticks([0, .25, .5, .75, 1, tope], ["0", "0,25", "0,5", "0,75", "1", "> 1"])
     e2.set_xlabel("ρ*: fracción de redirección a partir de la cual un canal peor situado lo adelanta", fontsize=9, color=tinta2)
-    e2.set_title("¿Desde qué ρ lo adelanta un canal peor situado?", fontsize=10, color=tinta, loc="left")
+    e2.set_title("¿Desde qué ρ lo adelanta un canal peor situado?", fontsize=10, color=tinta, loc="left", pad=10)
     e2.legend(loc="lower right", fontsize=8, frameon=False)
     e2.grid(axis="x", color="#e6e5e0", lw=.6)
     fig.suptitle("Google Merchandise Store (GA360, 2016-17): ranking de canales y su fragilidad ante la redirección",
