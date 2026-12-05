@@ -84,8 +84,18 @@ El sesgo de primer orden solo invierte un par: con orden 1, Social (1,4 %) queda
 **Fragilidad:** con λ = 1 hay 3 pares frágiles de 15, todos con Organic Search como líder. El más frágil es Organic Search > Direct:
 ρ* = 0,187 (λ = 1) y 0,093 (λ = 2). Los recorridos que pasan por Organic Search convierten un
 1,07 %, frente al 2,71 % de las entradas en Direct,
-así que λ = 1 puede ser generoso para este canal. Con el λ conservador, en el que los redirigidos convierten como hoy
-(λ = 0,394), ρ* = 0,474.
+así que λ = 1 puede ser generoso para este canal.
+
+**Qué supone ρ\* en el código.** ρ se aplica a los dos canales del par, con el mismo valor, en dos escenarios separados.
+Sin Organic Search, una fracción ρ de su tráfico va a Direct. Sin Direct, la misma fracción ρ va a Organic Search. ρ\* es
+el valor en que las dos pérdidas se igualan (0,1908 cada una con ρ = 0,187 y λ = 1).
+
+**Corrección (2026-12-05).** Una versión anterior daba ρ\* = 0,474 con un "λ conservador" de 0,394: aplicaba el λ propio
+de Organic Search también a Direct, lo que es incoherente. Si cada canal usa su λ propio (sus redirigidos convierten
+como hoy convierten sus recorridos: 0,394 para Organic Search y 1,186 para Direct), entonces a_c = θ_c(0) y la pérdida es
+(1 − ρ) θ_c(0) en todos los canales, así que **ningún ranking se invierte** (campo `rho_lambda_propios`, que vale 1 en todos
+los pares). La fragilidad de Organic Search depende, por tanto, de suponer que sus visitantes convertirían en Direct
+como la entrada media en Direct (λ = 1): es exactamente la selección que λ mide y que los datos no identifican.
 
 **Limitaciones:** desde Direct se puede volver a los demás canales, así que (S) no se cumple y el Lema 3′ es una aproximación.
 ρ y λ se suponen comunes a cada par. No hay verdad con la que comparar: es una ilustración de sensibilidad, no una estimación.

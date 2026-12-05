@@ -134,15 +134,21 @@ def main():
             r["diagnostico"] = next(csv.DictReader(f))
     r["P09"] = evaluar_P09(r)
     r["rho_perdida_puesto"] = {f"lambda{l}": rho_perdida_puesto(r, l) for l in (1, 2)}
-    # λ "conservador" para el líder de cada par: sus redirigidos convierten en el destino como hoy convierten sus
-    # recorridos (conversión de los recorridos que pasan por c / ḡ(destino)). Con λ común, ρ*(λ) = ρ*(1)/λ.
+    # Escenario "cada canal con su λ propio": los redirigidos de c convierten en su destino como hoy convierten los
+    # recorridos que pasan por c, λ_c = conv_c / ḡ(r_c). Entonces a_c = θ_c(0) y θ_c(ρ) = (1 − ρ) θ_c(0): con ρ común,
+    # ningún ranking se invierte para ρ < 1. Se calcula para comprobarlo, no se supone.
+    from simulacion.redireccion import rho_ruptura_ranking
+    for c in r["canales_incluidos"]:
+        k = r["ruptura"]["canales"][c]
+        k["conversion_recorridos"] = r["recorridos_conv_con_c"][c] / (r["T"][c] * r["N"])
+        k["lambda_propio"] = k["conversion_recorridos"] / k["g_bar_destino"]
+        k["a_lambda_propio"] = k["lambda_propio"] * k["a_lambda1"]
     for p in r["ruptura"]["pares"]:
-        c = p["lider"]
-        conv_c = r["recorridos_conv_con_c"][c] / (r["T"][c] * r["N"])
-        lam = conv_c / r["ruptura"]["canales"][c]["g_bar_destino"]
-        p["conversion_recorridos_lider"] = conv_c
-        p["lambda_propio_lider"] = lam
-        p["rho_lambda_propio_lider"] = p["rho_lambda1"] / lam
+        ki, kj = r["ruptura"]["canales"][p["lider"]], r["ruptura"]["canales"][p["segundo"]]
+        if p["rho_lambda1"] < float("inf"):   # pérdida de cada canal en el punto de cruce (λ = 1): deben coincidir
+            p["perdida_en_rho_lambda1"] = r["theta0"][p["lider"]] - p["rho_lambda1"] * ki["a_lambda1"]
+        p["rho_lambda_propios"] = rho_ruptura_ranking(r["theta0"][p["lider"]], ki["a_lambda_propio"],
+                                                      r["theta0"][p["segundo"]], kj["a_lambda_propio"])
     salida = Path(sys.argv[2]) if len(sys.argv) > 2 else RAIZ / "ilustracion" / "resultados_ga.json"
     salida.write_text(json.dumps(a_json(r), indent=1, ensure_ascii=False), encoding="utf-8")
     figura(r, salida.with_name("figura_ranking_rho.png"))

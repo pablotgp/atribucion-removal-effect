@@ -40,8 +40,10 @@ not that anything empirical was predicted):
   pairs with λ = 1, all led by Organic Search. Passed. There is no ground truth here: this is a sensitivity illustration.
 
 **Illustration (`ilustracion/recorridos_ga.md`).** In the Google Merchandise Store sample, 36.3 % of converting journeys
-touch Organic Search (second after Referral). Direct overtakes it if 18.7 % of organic visitors would come back directly and
-convert like the average Direct entry (λ = 1), or 47.4 % if they convert as they do today (λ = 0.394).
+touch Organic Search (second after Referral). Suppose that, if either channel disappeared, the same share ρ of its traffic
+would arrive through the other one (organic → direct, direct → organic) and convert like the average entry there (λ = 1).
+Then losing Direct would cost more conversions than losing Organic Search once ρ ≥ 18.7 %. If instead redirected customers
+converted as they do today, no ranking would ever flip: the conclusion rests on λ, which journey data cannot identify.
 
 ## Reproduce
 
@@ -94,7 +96,9 @@ cumplan muestra que demostración y código coinciden, no que se haya acertado n
   frágiles con λ = 1, todos con Organic Search como líder. Se cumple. Aquí no hay verdad: es una ilustración de sensibilidad.
 
 **Ilustración (`ilustracion/recorridos_ga.md`).** En la muestra de la Google Merchandise Store, el 36,3 % de los recorridos con
-compra pasa por Organic Search (segundo tras Referral). Direct lo adelanta si el 18,7 % de quienes llegan por búsqueda orgánica
-volviera directamente y convirtiera como la entrada media en Direct (λ = 1), o el 47,4 % si convierten como hoy (λ = 0,394).
+compra pasa por Organic Search (segundo tras Referral). Supongamos que, si desapareciera cualquiera de los dos canales, la misma
+fracción ρ de su tráfico llegara por el otro (orgánico → directo, directo → orgánico) y convirtiera como la entrada media allí
+(λ = 1). Entonces perder Direct costaría más conversiones que perder Organic Search a partir de ρ = 18,7 %. Si los redirigidos
+convirtieran como hoy, ningún ranking se invertiría: la conclusión depende de λ, que los recorridos no identifican.
 
 Autor: Pablo Antonio García Pastor.

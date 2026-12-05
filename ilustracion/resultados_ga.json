@@ -81,7 +81,10 @@
     "destino": "Organic Search",
     "g_bar_destino": 0.016266284502092998,
     "a_lambda1": 0.19098114661174082,
-    "a_lambda2": 0.38196229322348163
+    "a_lambda2": 0.38196229322348163,
+    "conversion_recorridos": 0.019291700256847708,
+    "lambda_propio": 1.1859930431172174,
+    "a_lambda_propio": 0.22650231124807393
    },
    "Display": {
     "theta0": 0.01926040061633282,
@@ -89,7 +92,10 @@
     "destino": "Direct",
     "g_bar_destino": 0.027094963683294317,
     "a_lambda1": 0.011009751917094721,
-    "a_lambda2": 0.022019503834189443
+    "a_lambda2": 0.022019503834189443,
+    "conversion_recorridos": 0.047399783315276264,
+    "lambda_propio": 1.7493946059245356,
+    "a_lambda_propio": 0.01926040061633282
    },
    "Organic Search": {
     "theta0": 0.36264582874752366,
@@ -97,7 +103,10 @@
     "destino": "Direct",
     "g_bar_destino": 0.027094963683294317,
     "a_lambda1": 0.9198093064257942,
-    "a_lambda2": 1.8396186128515883
+    "a_lambda2": 1.8396186128515883,
+    "conversion_recorridos": 0.010682513746239236,
+    "lambda_propio": 0.39426196953442133,
+    "a_lambda_propio": 0.36264582874752366
    },
    "Paid Search": {
     "theta0": 0.057340964120625136,
@@ -105,7 +114,10 @@
     "destino": "Direct",
     "g_bar_destino": 0.027094963683294317,
     "a_lambda1": 0.05398416548081411,
-    "a_lambda2": 0.10796833096162822
+    "a_lambda2": 0.10796833096162822,
+    "conversion_recorridos": 0.028779760260730265,
+    "lambda_propio": 1.0621811712733435,
+    "a_lambda_propio": 0.057340964120625136
    },
    "Referral": {
     "theta0": 0.4478318291877614,
@@ -113,7 +125,10 @@
     "destino": "Direct",
     "g_bar_destino": 0.027094963683294317,
     "a_lambda1": 0.17830012916441232,
-    "a_lambda2": 0.35660025832882464
+    "a_lambda2": 0.35660025832882464,
+    "conversion_recorridos": 0.06805372045960094,
+    "lambda_propio": 2.5116741714461193,
+    "a_lambda_propio": 0.4478318291877614
    },
    "Social": {
     "theta0": 0.012216596962359674,
@@ -121,7 +136,10 @@
     "destino": "Direct",
     "g_bar_destino": 0.027094963683294317,
     "a_lambda1": 0.6302605843526236,
-    "a_lambda2": 1.260521168705247
+    "a_lambda2": 1.260521168705247,
+    "conversion_recorridos": 0.0005251926889392527,
+    "lambda_propio": 0.019383406269817802,
+    "a_lambda_propio": 0.012216596962359676
    }
   },
   "pares": [
@@ -131,9 +149,7 @@
     "delta_theta0": 0.08518600044023772,
     "rho_lambda1": Infinity,
     "rho_lambda2": Infinity,
-    "conversion_recorridos_lider": 0.06805372045960094,
-    "lambda_propio_lider": 2.5116741714461193,
-    "rho_lambda_propio_lider": Infinity
+    "rho_lambda_propios": 1.0
    },
    {
     "lider": "Referral",
@@ -141,9 +157,7 @@
     "delta_theta0": 0.22132951793968741,
     "rho_lambda1": Infinity,
     "rho_lambda2": Infinity,
-    "conversion_recorridos_lider": 0.06805372045960094,
-    "lambda_propio_lider": 2.5116741714461193,
-    "rho_lambda_propio_lider": Infinity
+    "rho_lambda_propios": 0.9999999999999999
    },
    {
     "lider": "Referral",
@@ -151,9 +165,8 @@
     "delta_theta0": 0.39049086506713626,
     "rho_lambda1": 3.141116019990731,
     "rho_lambda2": 1.5705580099953655,
-    "conversion_recorridos_lider": 0.06805372045960094,
-    "lambda_propio_lider": 2.5116741714461193,
-    "rho_lambda_propio_lider": 1.2506064901651655
+    "perdida_en_rho_lambda1": -0.11222956289699076,
+    "rho_lambda_propios": 1.0
    },
    {
     "lider": "Referral",
@@ -161,9 +174,8 @@
     "delta_theta0": 0.42857142857142855,
     "rho_lambda1": 2.5618414855855103,
     "rho_lambda2": 1.2809207427927551,
-    "conversion_recorridos_lider": 0.06805372045960094,
-    "lambda_propio_lider": 2.5116741714461193,
-    "rho_lambda_propio_lider": 1.019973655305181
+    "perdida_en_rho_lambda1": -0.008944838590885074,
+    "rho_lambda_propios": 1.0
    },
    {
     "lider": "Referral",
@@ -171,9 +183,7 @@
     "delta_theta0": 0.4356152322254017,
     "rho_lambda1": Infinity,
     "rho_lambda2": Infinity,
-    "conversion_recorridos_lider": 0.06805372045960094,
-    "lambda_propio_lider": 2.5116741714461193,
-    "rho_lambda_propio_lider": Infinity
+    "rho_lambda_propios": 1.0
    },
    {
     "lider": "Organic Search",
@@ -181,9 +191,8 @@
     "delta_theta0": 0.1361435174994497,
     "rho_lambda1": 0.18679782835803727,
     "rho_lambda2": 0.09339891417901863,
-    "conversion_recorridos_lider": 0.010682513746239236,
-    "lambda_propio_lider": 0.39426196953442133,
-    "rho_lambda_propio_lider": 0.47379114089706476
+    "perdida_en_rho_lambda1": 0.19082744780367286,
+    "rho_lambda_propios": 0.9999999999999998
    },
    {
     "lider": "Organic Search",
@@ -191,9 +200,8 @@
     "delta_theta0": 0.30530486462689854,
     "rho_lambda1": 0.3526172320356536,
     "rho_lambda2": 0.1763086160178268,
-    "conversion_recorridos_lider": 0.010682513746239236,
-    "lambda_propio_lider": 0.39426196953442133,
-    "rho_lambda_propio_lider": 0.8943729278582323
+    "perdida_en_rho_lambda1": 0.03830521711502577,
+    "rho_lambda_propios": 1.0
    },
    {
     "lider": "Organic Search",
@@ -201,9 +209,8 @@
     "delta_theta0": 0.34338542813119083,
     "rho_lambda1": 0.37784506652495703,
     "rho_lambda2": 0.18892253326247851,
-    "conversion_recorridos_lider": 0.010682513746239236,
-    "lambda_propio_lider": 0.39426196953442133,
-    "rho_lambda_propio_lider": 0.9583604195229614
+    "perdida_en_rho_lambda1": 0.015100420170794882,
+    "rho_lambda_propios": 1.0
    },
    {
     "lider": "Organic Search",
@@ -211,9 +218,8 @@
     "delta_theta0": 0.350429231785164,
     "rho_lambda1": 1.210259984143907,
     "rho_lambda2": 0.6051299920719535,
-    "conversion_recorridos_lider": 0.010682513746239236,
-    "lambda_propio_lider": 0.39426196953442133,
-    "rho_lambda_propio_lider": 3.0696848229442133
+    "perdida_en_rho_lambda1": -0.7505625678627761,
+    "rho_lambda_propios": 1.0
    },
    {
     "lider": "Direct",
@@ -221,9 +227,8 @@
     "delta_theta0": 0.16916134712744882,
     "rho_lambda1": 1.2347815676739835,
     "rho_lambda2": 0.6173907838369918,
-    "conversion_recorridos_lider": 0.019291700256847708,
-    "lambda_propio_lider": 1.1859930431172174,
-    "rho_lambda_propio_lider": 1.041137277187168
+    "perdida_en_rho_lambda1": -0.009317688361346249,
+    "rho_lambda_propios": 1.0000000000000002
    },
    {
     "lider": "Direct",
@@ -231,9 +236,8 @@
     "delta_theta0": 0.20724191063174113,
     "rho_lambda1": 1.1515269467315312,
     "rho_lambda2": 0.5757634733657656,
-    "conversion_recorridos_lider": 0.019291700256847708,
-    "lambda_propio_lider": 1.1859930431172174,
-    "rho_lambda_propio_lider": 0.970939040000524
+    "perdida_en_rho_lambda1": 0.0065823746069691436,
+    "rho_lambda_propios": 1.0000000000000002
    },
    {
     "lider": "Direct",
@@ -241,9 +245,7 @@
     "delta_theta0": 0.2142857142857143,
     "rho_lambda1": Infinity,
     "rho_lambda2": Infinity,
-    "conversion_recorridos_lider": 0.019291700256847708,
-    "lambda_propio_lider": 1.1859930431172174,
-    "rho_lambda_propio_lider": Infinity
+    "rho_lambda_propios": 1.0000000000000002
    },
    {
     "lider": "Paid Search",
@@ -251,9 +253,8 @@
     "delta_theta0": 0.038080563504292314,
     "rho_lambda1": 0.8861217721523802,
     "rho_lambda2": 0.4430608860761901,
-    "conversion_recorridos_lider": 0.028779760260730265,
-    "lambda_propio_lider": 1.0621811712733435,
-    "rho_lambda_propio_lider": 0.8342472980292964
+    "perdida_en_rho_lambda1": 0.009504419736598789,
+    "rho_lambda_propios": 1.0
    },
    {
     "lider": "Paid Search",
@@ -261,9 +262,7 @@
     "delta_theta0": 0.04512436715826546,
     "rho_lambda1": Infinity,
     "rho_lambda2": Infinity,
-    "conversion_recorridos_lider": 0.028779760260730265,
-    "lambda_propio_lider": 1.0621811712733435,
-    "rho_lambda_propio_lider": Infinity
+    "rho_lambda_propios": 1.0
    },
    {
     "lider": "Display",
@@ -271,9 +270,7 @@
     "delta_theta0": 0.007043803653973144,
     "rho_lambda1": Infinity,
     "rho_lambda2": Infinity,
-    "conversion_recorridos_lider": 0.047399783315276264,
-    "lambda_propio_lider": 1.7493946059245356,
-    "rho_lambda_propio_lider": Infinity
+    "rho_lambda_propios": 1.0000000000000002
    }
   ]
  },
