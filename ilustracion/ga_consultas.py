@@ -4,6 +4,9 @@
   python ilustracion/ga_consultas.py ejecutar  -> ejecuta con tope de facturación y guarda los CSV en datos/
 
 No ejecuta nada si algún dry run supera LIMITE_BYTES.
+
+Proyecto de Google Cloud: el de la variable de entorno GCP_PROJECT si está definida; si no, el que tenga configurado
+gcloud (`gcloud config get-value project`). Hace falta haber iniciado sesión (`gcloud auth login`).
 """
 from __future__ import annotations
 
@@ -51,7 +54,9 @@ def bq(*args: str) -> str:
         sys.exit("No se encuentra el CLI bq: instala Google Cloud SDK y autentícate.")
     entorno = {**os.environ, "PATH": carpeta + os.pathsep + os.environ.get("PATH", "")}
     exe = os.path.join(carpeta, "bq.cmd" if os.name == "nt" else "bq")
-    r = subprocess.run([exe, *args], capture_output=True, text=True, env=entorno, stdin=subprocess.DEVNULL)
+    proyecto = os.environ.get("GCP_PROJECT")
+    globales = [f"--project_id={proyecto}"] if proyecto else []
+    r = subprocess.run([exe, *globales, *args], capture_output=True, text=True, env=entorno, stdin=subprocess.DEVNULL)
     if r.returncode != 0:
         util = [l for l in (r.stdout + "\n" + r.stderr).splitlines() if l.strip() and "warn" not in l.lower()]
         sys.exit("bq falló:\n" + "\n".join(util))

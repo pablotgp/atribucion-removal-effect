@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "When is the removal effect causal? Rerouting, selection and chain order in Markov-chain attribution"
+authors:
+  - family-names: "García Pastor"
+    given-names: "Pablo Antonio"
+repository-code: "https://github.com/pablotgp/atribucion-removal-effect"
+license: MIT
+type: software
+keywords:
+  - marketing attribution
+  - Markov chains
+  - removal effect
+  - causal inference
+  - sensitivity analysis

@@ -10,3 +10,4 @@ nota/*.log
 nota/*.out
 nota/*.toc
 nota/*.synctex.gz
+.pytest_cache/
