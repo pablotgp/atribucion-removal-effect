@@ -1,0 +1,277 @@
+% Nota técnica: ¿Cuándo es causal el removal effect?
+% Compila con pdflatex (dos pasadas). Cada cifra lleva al lado un comentario con el fichero y el campo del repo del que sale.
+% Las rutas de los comentarios son relativas a la raíz del repositorio.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noquoting,es-nodecimaldot,es-tabla]{babel}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage[section]{placeins}
+\graphicspath{{../ilustracion/}}
+
+% TODO: confirmar la URL pública del repositorio (el repo local aún no tiene remoto).
+\newcommand{\repo}{\url{https://github.com/pablotgp/atribucion-removal-effect}}
+\newcommand{\RE}{\mathrm{RE}}
+\newcommand{\gbar}{\bar g}
+\newcommand{\pbar}{\bar p}
+
+\theoremstyle{plain}
+\newtheorem{resultado}{Resultado}
+\theoremstyle{definition}
+\newtheorem{definicion}{Definición}
+\theoremstyle{remark}
+\newtheorem*{nota}{Nota}
+
+\setlength{\parskip}{0.25em}
+
+\title{\textbf{¿Cuándo es causal el removal effect?}\\[0.3em]
+\large Redirección, selección y orden de la cadena en la atribución con cadenas de Markov}
+\author{Pablo Antonio García Pastor}
+\date{Nota técnica, diciembre de 2026. Código, datos agregados y demostraciones completas: \repo}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent El \emph{removal effect} de las cadenas de Markov se lee a menudo como «lo que perderíamos sin el canal». Esta nota
+formaliza esa lectura como una intervención con dos parámetros que los recorridos no identifican del todo: la fracción
+$\rho$ de clientes que llegaría por otro canal y su conversión relativa $\lambda$ en ese destino. Sin redirección, la
+verdad es un recuento (la fracción de conversiones que pasan por el canal), algo que la literatura ya apunta; el
+removal effect de primer orden lo estima con un sesgo que desaparece al subir el orden de la cadena. Con redirección,
+el efecto depende linealmente de $\rho\lambda$, y en un canal «peaje» como la búsqueda de marca el ajuste por el prefijo
+del recorrido no recupera $\lambda$. Damos el punto de ruptura $\rho^*$ a partir del cual se invierte el orden entre dos
+canales y lo ilustramos con la muestra pública de Google Analytics, sin presentarlo como validación.
+\end{abstract}
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{El problema}
+
+La atribución con cadenas de Markov \cite{anderl} representa cada recorrido de cliente como una cadena absorbente con
+estados \texttt{START}, los canales $c_1,\dots,c_m$ y dos absorbentes, \texttt{CONV} y \texttt{NULL}. Con $p(P)$ la
+probabilidad de llegar a \texttt{CONV} desde \texttt{START}, el removal effect de un canal es
+\[
+  \RE(c) = 1 - \frac{p(P^{(c)})}{p(P)},
+\]
+donde $P^{(c)}$ manda a \texttt{NULL} todo lo que llega a $c$ (la variante habitual; otra, «borrar y renormalizar», reparte esa masa
+entre los demás destinos). En la práctica se lee como la fracción de conversiones que se perderían si el canal desapareciera.
+Eso es una afirmación causal, y depende de qué harían los clientes que hoy pasan por $c$.
+
+Un ejemplo de juguete con dos tipos de cliente (30\,\% de intención alta y 70\,\% de baja) % fuente: exploracion/juguete.py :: PESOS = [.3, .7]
+muestra el tamaño del problema. Hay tres canales:
+prospección~(A), búsqueda de marca~(B) y directo~(D). La búsqueda de marca no tiene efecto causal para la intención alta:
+esos clientes convierten igual entrando por el directo. Aun así, su removal effect es 0,793 % fuente: tests/test_cadena.py::test_reproduce_tabla_claude_md (salida de exploracion/juguete.py)
+y su efecto causal si todos sus usuarios se fueran al directo es 0,068. % fuente: simulacion/resultados/lambda_juguete.json :: n3.B.theta_1_verdadero
+Las dos variantes del removal effect, 0,793 y 0,634, % fuente: tests/test_cadena.py::test_reproduce_tabla_claude_md (RE_null y RE_renorm de B)
+ni siquiera acotan la verdad.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Marco: el removal effect como intervención}
+
+\paragraph{Población.} Hay tipos latentes $k=1,\dots,K$ con pesos $w_k$ y cadenas de primer orden $P_k$ dentro de cada tipo.
+La conversión observada es $\pbar=\sum_k w_k\,p(P_k)$. El analista no ve el tipo: estima con todos los recorridos mezclados
+la cadena de primer orden $\bar P$, que en el límite de máxima verosimilitud pondera la fila de cada estado $i$ por las visitas esperadas $v_k(i)$:
+$\bar P(i,\cdot)=\sum_k w_k v_k(i)P_k(i,\cdot)/\sum_k w_k v_k(i)$.
+
+\begin{definicion}[Intervención y parámetros]
+«El canal $c$ deja de existir»: de la masa que iba a $c$, una fracción $\rho\in[0,1]$ se redirige a un destino $r$ y el
+resto va a \texttt{NULL}. La verdad estructural es
+$\theta_c(\rho)=1-\sum_k w_k\,p(P_k^{\mathrm{do}(c),\rho})/\pbar$. Sea $\gbar(r)$ la tasa media de conversión observada
+tras las entradas en $r$. Definimos $\lambda=g_{\mathrm{red}}(r)/\gbar(r)$, donde $g_{\mathrm{red}}(r)$ es la conversión
+en $r$ de los clientes redirigidos. $\rho$ es una pregunta de comportamiento (¿llegarían por otra vía?); $\lambda$, de selección
+(¿son mejores o peores clientes que la media del destino?).
+\end{definicion}
+
+El error del removal effect se separa por una identidad (no un teorema):
+$\RE(c)-\theta_c(\rho)=[\RE(c)-\theta_c(0)]+[\theta_c(0)-\theta_c(\rho)]$. El primer término es el \emph{sesgo de
+heterogeneidad} y el segundo, el \emph{sesgo de redirección}.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Resultados}
+
+Las demostraciones completas están en \texttt{teoria/} del repositorio; aquí damos esbozos. Indicamos en cada caso qué es conocido y qué
+es nuestro.
+
+\begin{resultado}[Lema de flujos]\label{r:flujos}
+La cadena agregada $\bar P$ reproduce exactamente las visitas esperadas a cada estado y la conversión total:
+$p(\bar P)=\pbar$.
+\end{resultado}
+\noindent\emph{Esbozo.} Las visitas de cada tipo cumplen $v_k=e_{\mathrm{START}}+v_kQ_k$. Al multiplicar por $w_k$ y sumar, las visitas mezcladas
+resuelven el mismo sistema que las de $\bar P$, que tiene solución única. La conversión es el flujo hacia \texttt{CONV}.
+\emph{No la presentamos como nueva; la escribimos porque todo lo demás se apoya en ella.}
+
+\begin{resultado}[Sin redirección, la verdad es un recuento]\label{r:recuento}
+Si la intervención solo corta el recorrido en el momento de ir a $c$, entonces, para cualquier proceso generador,
+\[
+  \theta_c(0)=\frac{\Pr(\text{convierte y pasa por }c)}{\Pr(\text{convierte})},
+\]
+es decir, la fracción de conversiones cuyo recorrido contiene $c$.
+\end{resultado}
+\noindent\emph{Esbozo.} Se acoplan los dos mundos con los mismos recorridos. Los que no tocan $c$ son idénticos; los que lo tocan
+acaban en \texttt{NULL}. \emph{No es nuevo en sustancia.} Anderl et al.\ \cite{anderl} señalan que, con las entradas a
+\texttt{NULL}, el removal effect de un estado es el producto de su probabilidad de visita y su conversión eventual, y
+atribuyen la prueba a Archak et al.\ \cite{archak}. Zhao et al.\ \cite{zhao} usan exactamente «conversiones que tocaron
+el canal» como valor de una coalición. Lo nuestro es solo la lectura causal: con $\rho=0$ esa cantidad es el efecto de
+eliminar el canal, y se identifica sin ningún modelo de Markov.
+
+\begin{resultado}[Sesgo de heterogeneidad y orden de la cadena]\label{r:orden}
+(a) $\RE(c)-\theta_c(0)=[p(\tilde P)-p(\bar P^{(c)})]/\pbar$, donde $\tilde P$ es la cadena agregada ponderada solo por
+las visitas \emph{previas} a la primera visita a $c$. El sesgo se anula si en cada estado alcanzable sin pasar por $c$ los tipos tienen la misma fila,
+o la misma composición antes de $c$ que en total. La condición es suficiente pero no necesaria: en el repositorio hay un contraejemplo
+en el que los sesgos de dos estados se compensan. Con $K=2$ y estados que van directamente a absorción hay una fórmula cerrada.
+(b) Si tras cualquier visita a $c$ el recorrido se absorbe en como mucho $n-1$ visitas más, el removal effect de la cadena
+de orden $n$ coincide con $\theta_c(0)$.
+\end{resultado}
+\noindent\emph{Esbozo.} (a) Se aplica el Resultado~\ref{r:flujos} al mundo sin $c$. (b) Una ventana de $n$ estados sin $c$ que se visite después de
+$c$ exige $n$ estados transitorios seguidos tras $c$; con la hipótesis no ocurre, y se aplica (a) a la cadena de ventanas.
+\emph{Nuestro}, hasta donde hemos revisado. Anderl et al.\ \cite{anderl} recomiendan órdenes 2--3 por su capacidad predictiva, no por este motivo.
+El mensaje práctico es que el sesgo de heterogeneidad es un error de especificación del orden, no un problema de identificación.
+
+\begin{resultado}[La verdad con redirección]\label{r:lema3}
+Si desde el destino $r$ no se puede volver a $c$, con $T(c)=\Pr(\text{pasar por }c)$,
+\[
+  \theta_c(\rho,\lambda)=\theta_c(0)-\rho\,\lambda\,\frac{\gbar(r)\,T(c)}{\pbar}\;\equiv\;\theta_c(0)-\rho\,a_c(\lambda).
+\]
+\end{resultado}
+\noindent\emph{Esbozo.} Un cliente que iba a $c$ convierte con probabilidad $\rho\,g_k(r)$; se agrega por tipos y se escribe la
+conversión media de los redirigidos como $\lambda\,\gbar(r)$. $\theta_c(0)$, $T(c)$, $\gbar(r)$ y $\pbar$ son observables;
+$\rho$ y $\lambda$ no lo son, y solo entran a través de su producto. Si cada canal usa su $\lambda$ «propio» (sus redirigidos convierten como hoy convierten sus recorridos),
+entonces $a_c=\theta_c(0)$ y $\theta_c(\rho)=(1-\rho)\,\theta_c(0)$ para todo $c$: con $\rho$ común, ningún orden entre canales se invierte. \emph{Nuestro.}
+
+\begin{resultado}[El prefijo no identifica $\lambda$ en un canal peaje]\label{r:prefijo}
+Reponderar a quienes entran en $r$ según el prefijo del recorrido (el método de cambio de medida de \cite{garciapastor})
+identifica $\lambda$ bajo ignorabilidad secuencial: con el mismo prefijo, elegir $c$ o $r$ no informa de cómo se convertiría en $r$.
+En el modelo de tipos basta con que $P_k(s,c)/P_k(s,r)$ no dependa del tipo; con $K=2$ y conversiones distintas en $r$, la condición es también necesaria.
+Por tanto, $g_{\mathrm{red}}-\gbar$ se descompone en una selección por prefijo, que se identifica, y una selección en la propia elección, que no se identifica.
+\end{resultado}
+\noindent En un canal peaje la elección \emph{es} la señal: buscar la marca revela intención antes de que el prefijo contenga nada.
+\emph{Nuestro} (la traducción del método es directa; el resultado negativo y la descomposición, no).
+
+\begin{resultado}[Punto de ruptura]\label{r:ruptura}
+Con $\theta_c(0)>\theta_{c'}(0)$ y la misma fracción $\rho$ en los dos canales (cada uno con su destino), el orden se invierte si y solo si $a_c>a_{c'}$ y
+$\rho>\rho^*=[\theta_c(0)-\theta_{c'}(0)]/(a_c-a_{c'})$. Para un umbral $\tau$, $\theta_c(\rho)<\tau$ si y solo si $\rho>(\theta_c(0)-\tau)/a_c$.
+\end{resultado}
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Simulación: el juguete y una rejilla de escenarios}
+
+Todo se calcula de forma exacta con la matriz fundamental, sin muestras. Cada predicción se registró con fecha en
+\texttt{predicciones/} y se hizo commit \emph{antes} de ejecutar. Las fallidas se reportan.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lcccccc}
+\toprule
+Canal & $\RE$ (a \texttt{NULL}) & $\RE$ renorm. & $\theta(0)$ & $\theta(1)$, $\lambda$ verdadero & $\theta(1)$, $\lambda=1$ & $\lambda$ verdadero \\
+\midrule
+B (marca) & 0,793 & 0,634 & 0,793 & 0,068 & 0,454 & 2,14 \\
+A (prospección) & 0,373 & $-0{,}172$ & 0,247 & 0,042 & $-0{,}199$ & 0,46 \\
+\bottomrule
+\end{tabular}
+% fuentes: RE y RE renorm.: tests/test_cadena.py::test_reproduce_tabla_claude_md;
+% theta(0), theta(1): simulacion/resultados/lambda_juguete.json :: n3.{B,A}.theta_0, theta_1_verdadero, theta_1_ingenuo;
+% lambda verdadero: lambda_juguete.json :: n3.{B,A}.lambda_verdadero (2,135; 0,461).
+\caption{Juguete. $\theta(1)$: todos los usuarios del canal se redirigen al directo.}\label{t:juguete}
+\end{table}
+
+\paragraph{Por qué la marca pasa de 0,79 a 0,07.} El 79\,\% de las conversiones pasa por B, % fuente: lambda_juguete.json :: n3.B.theta_0 = 0,7927
+pero los redirigidos convierten 2,14 veces la media del directo: % fuente: lambda_juguete.json :: n3.B.lambda_verdadero = 2,1352
+la media del directo está diluida por clientes de intención baja, y los que llegarían desde B no. Suponer $\lambda=1$ da 0,454. % fuente: lambda_juguete.json :: n3.B.theta_1_ingenuo
+En A ocurre lo contrario ($\lambda=0{,}46$): % fuente: lambda_juguete.json :: n3.A.lambda_verdadero = 0,4608
+con $\lambda=1$ el efecto sale negativo, un valor imposible.
+
+\paragraph{El prefijo no ayuda en el peaje.} En el juguete, el ajuste por prefijo da $\lambda=1{,}005$ frente al 2,135 verdadero: % fuente: simulacion/resultados/lambda_resumen.json :: P07.lambda_prefijo, P07.lambda_verdadero
+recupera el 0,5\,\% de $\lambda-1$. % fuente: lambda_resumen.json :: P07.fraccion_recuperada = 0,0047
+En una rejilla de 135 escenarios de prospección y peaje % fuente: simulacion/escenarios.py :: REJILLA_PROSPECCION_PEAJE (5x3x3x3); lambda_prospeccion_peaje.json :: filas
+recupera una mediana del 9,8\,\%, % fuente: lambda_resumen.json :: P08.mediana_fraccion = 0,0975
+nada cuando el peaje concentra la intención alta (mediana 0 con peaje 0,8) % fuente: lambda_resumen.json :: P08.por_peaje["0.8"].mediana
+y como mucho el 64,4\,\%, cuando la selección ocurre después de otro contacto. % fuente: lambda_resumen.json :: P08.por_peaje["0.5"].max = 0,6442
+
+\paragraph{Predicciones.} Distinguimos entre comprobaciones numéricas de teoremas o cuentas a mano y predicciones empíricas.
+\begin{itemize}\setlength{\itemsep}{0.15em}
+\item \emph{Comprobaciones} (P01, P03, P04, P07): los resultados anteriores se cumplen con tolerancia $10^{-10}$ en 600 grafos aleatorios
+% fuente: simulacion/resultados/fase1a_aleatorios.json :: filas (600 grafos: 150 densos K=2, 150 densos K=3, 300 con canales terminales; 1800 filas grafo-canal)
+(la mayoría con ciclos), en la rejilla y en el juguete. Solo muestran que la derivación y el código coinciden. % fuentes: fase1a_resumen.json :: P01, P03; orden_resumen.json :: P04; lambda_resumen.json :: P07
+\item \emph{P02, fallida.} Predije que la heterogeneidad infla sobre todo la prospección y la redirección, sobre todo el peaje.
+Lo primero se cumple en 135/135 escenarios; lo segundo solo en 234/270, % fuente: fase1a_resumen.json :: P02.parte_i, P02.parte_ii
+y la fórmula del Resultado~\ref{r:lema3} había anticipado los 36 fallos antes de ejecutar (P03). % fuente: fase1a_resumen.json :: P02.fallos_ii (36 elementos), P03.acierto
+\item \emph{P05, fallida.} En grafos densos con ciclos predije que el orden 3 dejaría un residuo mediano de entre 0,1 y 0,55 del sesgo de primer orden.
+Dejó 0,078 (0,272 con orden 2): el orden superior elimina \emph{más} de lo previsto. % fuente: simulacion/resultados/orden_resumen.json :: P05.mediana_r3, P05.mediana_r2
+\item \emph{P06, fallida.} En grafos aleatorios, «la heterogeneidad infla la prospección» se cumple en el 70,4\,\% de los sorteos
+y «más que el peaje», en el 68,0\,\% (el umbral registrado era el 75\,\%): es una tendencia, no una regla. % fuente: orden_resumen.json :: P06.proporcion_i, P06.proporcion_ii
+\item \emph{P08}, acertada, con una de sus partes justo en el umbral (108/135). % fuente: predicciones/prediccion_08_lambda_prefijo_rejilla.json :: resultado
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Ilustración con Google Analytics}
+
+\emph{No es una validación:} en datos reales no hay verdad con la que comparar. Es una ilustración de cuánto dependen las conclusiones de $\rho$ y $\lambda$.
+
+\paragraph{Datos y recorridos.} Usamos la muestra pública de BigQuery de la Google Merchandise Store (GA360, 2016--2017,
+ofuscada por Google). Un recorrido son las sesiones de un visitante ordenadas por número de visita; el canal es
+\texttt{channelGrouping}, y una sesión convierte si tiene transacciones. El recorrido se corta en la primera compra.
+Excluimos a los visitantes cuya primera sesión observada no es la primera (prefijo no observado). De 903\,653 sesiones % fuente: ilustracion/resultados_ga.json :: diagnostico.sesiones
+salen 701\,623 recorridos con 9\,086 compras ($\pbar=1{,}29$\,\%). % fuente: resultados_ga.json :: N, conversiones, p_bar = 0,01295
+El destino de la redirección es el directo (la búsqueda orgánica, para el propio directo).
+
+\paragraph{Dos definiciones de «entrada».} $\gbar(r)$ depende de cómo se cuenten las entradas en el destino: \emph{por sesión},
+o \emph{colapsando} las sesiones seguidas en el mismo canal en una sola entrada. Damos las dos; las demás cantidades no cambian.
+
+\paragraph{Resultados.} El 44,8\,\% de las compras pasa por referencias y el 36,3\,\%, por la búsqueda orgánica. % fuente: resultados_ga.json :: theta0["Referral"] = 0,4478, theta0["Organic Search"] = 0,3626
+Eso es un recuento, no un valor causal. El removal effect de orden 1 ya está cerca del recuento
+(error medio 0,0097; 0,0012 con orden 3) % fuente: resultados_ga.json :: P09.error_medio_re_vs_theta0
+y solo ordena mal un par, Social y Display. Con $\lambda=1$ y la misma $\rho$ en los dos canales, perder el directo costaría más compras que perder
+la búsqueda orgánica para $\rho$ por encima de 0,187 por sesión o de 0,255 con las sesiones colapsadas % fuente: resultados_ga.json :: ruptura.pares[Organic Search>Direct].rho_lambda1 y rho_lambda1_colapsado
+(Figura~\ref{f:ga}). Ese supuesto es generoso: los recorridos que tocan la búsqueda orgánica convierten un 1,07\,\%, % fuente: resultados_ga.json :: ruptura.canales["Organic Search"].conversion_recorridos
+frente al 2,71\,\% de las entradas en el directo, % fuente: resultados_ga.json :: ruptura.canales["Organic Search"].g_bar_destino
+aunque las dos tasas no tienen la misma base. Con el $\lambda$ propio de cada canal, ningún par se invierte (Resultado~\ref{r:lema3}). % fuente: resultados_ga.json :: ruptura.pares[*].rho_lambda_propios = 1
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figura_ranking_rho.png}
+\caption{Google Merchandise Store. Izquierda: fracción de compras cuyo recorrido pasa por cada canal ($\rho=0$). Derecha: menor
+$\rho^*$ a partir del cual un canal peor situado adelanta a cada uno, con $\lambda=1$ y $\lambda=2$ (definición por sesión).
+Fuente: \texttt{ilustracion/resultados\_ga.json}.}\label{f:ga}
+\end{figure}
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Limitaciones y relación con la literatura}
+
+\paragraph{Limitaciones.} El Resultado~\ref{r:lema3} supone que desde el destino no se vuelve al canal eliminado. En los
+datos de GA no se cumple, así que allí es una aproximación. $\rho$ y $\lambda$ se suponen comunes a los dos canales de cada par.
+Los resultados de simulación dependen de procesos generadores elegidos a mano: muestran que los fenómenos existen, no su tamaño real.
+En GA, los recorridos se miden a nivel de cookie, con censura en los dos extremos del periodo.
+La ilustración no se registró como validación de nada: su predicción (P09) acertó, pero no es evidencia.
+
+\paragraph{Literatura.} Lo conocido: el removal effect y las cadenas de orden superior \cite{anderl}, su relación con visita y
+conversión eventual \cite{archak} (citado a través de \cite{anderl}; no lo hemos leído) y el valor de coalición por canales tocados
+\cite{zhao}. Tao et al.\ \cite{tao} definen removal effects directos y totales en procesos puntuales. En lo que hemos leído, al quitar un
+evento los eventos dependientes desaparecen, pero no hay transferencia a otros canales. Singal et al.\ \cite{singal} proponen el valor de Shapley contrafactual
+ajustado (CASV), que coincide con un esquema «unique-uniform» ajustado. No hemos podido leer el texto completo, así que no
+sabemos si trata la redirección. En lo que hemos leído no aparece ningún análisis de sensibilidad del removal effect frente a la
+redirección. Faltan por revisar \cite{singal}, Dalessandro et al.\ (2012), Berman (2018) y Danaher y van Heerde (2018), así que no afirmamos que no exista.
+Lo nuestro: la lectura del removal effect como intervención con $(\rho,\lambda)$, la descomposición y la caracterización del sesgo
+de heterogeneidad y del orden, la no identificación de $\lambda$ por prefijo en canales peaje y el punto de ruptura.
+Es una contribución metodológica modesta, con demostraciones elementales.
+
+\begin{thebibliography}{9}\small
+\bibitem{anderl} E.~Anderl, I.~Becker, F.~von Wangenheim y J.~H.~Schumann (2016). Mapping the customer journey: lessons learned from
+graph-based online attribution modeling. \emph{International Journal of Research in Marketing}, 33(3), 457--474. Leído en su versión de
+trabajo, capítulo~3 de la tesis de E.~Anderl (Universidad de Passau, 2014).
+\bibitem{archak} N.~Archak, V.~S.~Mirrokni y S.~Muthukrishnan (2010). Mining advertiser-specific user behavior using adfactors. \emph{WWW 2010}.
+\bibitem{zhao} K.~Zhao, S.~H.~Mahboobi y S.~R.~Bagheri (2018). Shapley value methods for attribution modeling in online advertising. arXiv:1804.05327.
+\bibitem{tao} J.~Tao, Q.~Chen, J.~W.~Snyder, A.~S.~Kumar, A.~Meisami y L.~Xue (2025). A graphical point process framework for understanding
+removal effects in multi-touch attribution. \emph{Management Science}. arXiv:2302.06075.
+\bibitem{singal} R.~Singal, O.~Besbes, A.~Désir, V.~Goyal y G.~Iyengar (2022). Shapley meets uniform: an axiomatic framework for attribution in
+online advertising. \emph{Management Science}, 68(10), 7457--7479.
+\bibitem{garciapastor} P.~A.~García Pastor (2026). \emph{Invisible bias: when channels measure covariates differently}, versión~2. Zenodo,
+doi:10.5281/zenodo.23649362.
+\end{thebibliography}
+
+\end{document}

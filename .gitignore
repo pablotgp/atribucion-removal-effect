@@ -4,3 +4,9 @@ __pycache__/
 datos/
 *.tsv.gz
 .ipynb_checkpoints/
+# Auxiliares de LaTeX
+nota/*.aux
+nota/*.log
+nota/*.out
+nota/*.toc
+nota/*.synctex.gz
