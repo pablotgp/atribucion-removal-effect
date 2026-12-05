@@ -6,7 +6,7 @@ Dos tipos latentes de cliente (intención alta y baja) y tres canales:
   D = directo (destino de la redirección)
 
 Todo se calcula de forma exacta con la matriz fundamental (sin Monte Carlo).
-Resultado esperado: ver la tabla de CLAUDE.md.
+Resultado esperado: ver la tabla de teoria/definiciones.md.
 """
 import numpy as np
 

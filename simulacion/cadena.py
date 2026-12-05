@@ -8,7 +8,7 @@ Convención de estados (para cualquier número de canales m):
 Todos los estados anteriores a CONV son transitorios. Una matriz P es de tamaño (m + 3) x (m + 3).
 
 Todo se calcula de forma exacta con la matriz fundamental N = (I - Q)^-1 (sin Monte Carlo).
-Las definiciones siguen la sección "Definiciones" de CLAUDE.md.
+Las definiciones siguen teoria/definiciones.md.
 """
 from __future__ import annotations
 

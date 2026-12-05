@@ -1,6 +1,6 @@
 # Sesgo de heterogeneidad con ρ = 0
 
-Notación de `CLAUDE.md`. Estados transitorios `START` = 0 y canales; absorbentes `CONV`, `NULL`.
+Notación de `teoria/definiciones.md`. Estados transitorios `START` = 0 y canales; absorbentes `CONV`, `NULL`.
 Tipos k = 1..K con pesos w_k > 0 (Σ w_k = 1) y matrices P_k. El canal eliminado es c ≠ `START`.
 
 - v_k(i): visitas esperadas a i bajo P_k desde `START` (fila de `START` de N_k = (I − Q_k)⁻¹).
@@ -16,7 +16,7 @@ Tipos k = 1..K con pesos w_k > 0 (Σ w_k = 1) y matrices P_k. El canal eliminado
 
   Agr(P, w)(i,·) = Σ_k w_k v_k(i) P_k(i,·) / V(i)   si V(i) > 0,   y la fila va a `NULL` si V(i) = 0.
 
-La cadena agregada de `CLAUDE.md` es P̄ = Agr(P, w).
+La cadena agregada de `teoria/definiciones.md` es P̄ = Agr(P, w).
 
 **Lema 1.** Sea A = Agr(P, w). Entonces (a) las visitas esperadas de A desde `START` son V, y (b) p(A) = Σ_k w_k p(P_k).
 
@@ -48,7 +48,7 @@ cada estado y cuántas conversiones hay. Lo que **no** conserva es *qué tipo de
 desde c a `NULL` con probabilidad 1. Las dos cadenas coinciden en todas las demás transiciones, así que la
 probabilidad de acabar en `CONV` desde `START` es la misma (c ≠ `START`). ∎
 
-Es general: no depende de la familia de DGP del juguete. Responde a la pregunta abierta de `CLAUDE.md`.
+Es general: no depende de la familia de DGP del juguete. Responde a una de las preguntas abiertas del proyecto.
 
 ## 3. Resultado principal: dos cadenas agregadas con distintos pesos de visitas
 
@@ -164,7 +164,7 @@ conversión en los estados terminales, no para unas tasas concretas.
 | B | 0,55 | 0,225 | 0,027 | 0,07 | 0,105 | 0,427 | 0,027996 |
 | D | 0,65 | 0,03 | 0,0045 | 0,07 | 0,042 | 0,1465 | 0,004193 |
 
-sesgo_het(A) = 0,032189 / 0,25565 = 0,1259, que coincide con 0,373 − 0,247 de la tabla de `CLAUDE.md` (redondeado).
+sesgo_het(A) = 0,032189 / 0,25565 = 0,1259, que coincide con 0,373 − 0,247 de la tabla de `teoria/definiciones.md` (redondeado).
 Los clientes de intención alta llegan a B y a D sobre todo directamente, y los de intención baja sobre todo a través
 de A. La cadena agregada mezcla las dos tasas; al quitar A aplica la tasa diluida a quienes llegan directos, subestima
 la conversión sin A y exagera el mérito de A.

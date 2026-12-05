@@ -11,3 +11,7 @@ nota/*.out
 nota/*.toc
 nota/*.synctex.gz
 .pytest_cache/
+# Ficheros de trabajo, no se publican
+CLAUDE.md
+PLAN.md
+PROMPT_INICIAL.md
